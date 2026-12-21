@@ -45,6 +45,7 @@ class PPOSettings(Settings):
 
 class Training(Settings):
     algorithm: Algorithm
+    reward_scale: float = Field(1, gt=0)
     profile: Profile = "pilot"
     seed: int = Field(7, ge=0, lt=2**31)
     layers: tuple[PositiveInt, ...] = Field((64, 64), min_length=1)

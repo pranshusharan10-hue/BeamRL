@@ -1,0 +1,984 @@
+{
+  "schema": "beamrl.aggregate.v1",
+  "simulation": {
+    "source": "synthetic",
+    "episodes": 8,
+    "training_seeds": {
+      "dqn": [
+        17,
+        27,
+        37
+      ],
+      "scale": [
+        7,
+        17,
+        27
+      ]
+    },
+    "selected": [
+      "artifacts/study/dqn-17/step-000032768",
+      "artifacts/study/dqn-27/step-000032768",
+      "artifacts/study/dqn-37/step-000049152",
+      "artifacts/study/scale-7/step-000032768",
+      "artifacts/study/scale-17/step-000032768",
+      "artifacts/study/scale-27/step-000032768"
+    ],
+    "policies": {
+      "adaptive": {
+        "mean_throughput_mbps": {
+          "mean": 687.430335727557,
+          "sd": 229.8469942059951,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.089375,
+          "sd": 0.07460311655688387,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.07237812500000002,
+          "sd": 0.029080337182788695,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0055078125000000006,
+          "sd": 0.001360353882639332,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7710416666666666,
+          "sd": 0.053062463191977834,
+          "n": 8
+        },
+        "training_sd": 17.702008569304947,
+        "scenario_mbps": {
+          "avenue": 1019.7203917008998,
+          "serpentine": 634.5938970387778,
+          "barrier": 672.756381233079,
+          "motorway": 422.6506729374716
+        }
+      },
+      "bandit": {
+        "mean_throughput_mbps": {
+          "mean": 696.2058597842174,
+          "sd": 215.7793711633008,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.09875,
+          "sd": 0.07431833075166776,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.054756250000000006,
+          "sd": 0.030079450596948838,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.006171875,
+          "sd": 0.0017219531839911164,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.746875,
+          "sd": 0.032203316155771454,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1005.518927681152,
+          "serpentine": 637.2793553093893,
+          "barrier": 694.2431331425553,
+          "motorway": 447.7820230037728
+        }
+      },
+      "dqn": {
+        "mean_throughput_mbps": {
+          "mean": 579.626035426776,
+          "sd": 263.49710840359086,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.17802083333333335,
+          "sd": 0.1406715311024175,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.15962708333333334,
+          "sd": 0.06330509516938397,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.005973958333333333,
+          "sd": 0.00150160091487042,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7480208333333334,
+          "sd": 0.14454769184685712,
+          "n": 8
+        },
+        "training_sd": 82.50101147057565,
+        "scenario_mbps": {
+          "avenue": 970.3087946851969,
+          "serpentine": 441.63020794670655,
+          "barrier": 586.8545161492989,
+          "motorway": 319.7106229259016
+        }
+      },
+      "geometry": {
+        "mean_throughput_mbps": {
+          "mean": 584.852062978525,
+          "sd": 232.35891987846858,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.15187499999999998,
+          "sd": 0.10251959742967612,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0132265625,
+          "sd": 0.0042459194565194,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.503125,
+          "sd": 0.137261156195043,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 915.8309280063183,
+          "serpentine": 408.9908290522619,
+          "barrier": 637.1278192584614,
+          "motorway": 377.4586755970586
+        }
+      },
+      "greedy": {
+        "mean_throughput_mbps": {
+          "mean": 676.8951639816224,
+          "sd": 226.21210383367773,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.0990625,
+          "sd": 0.07479659918739621,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.0671875,
+          "sd": 0.04432069816366035,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.005710937500000001,
+          "sd": 0.0015003487317834766,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7121875,
+          "sd": 0.02308514906044269,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1008.0405597911549,
+          "serpentine": 643.1374406746554,
+          "barrier": 635.0564164619373,
+          "motorway": 421.3462389987421
+        }
+      },
+      "hold": {
+        "mean_throughput_mbps": {
+          "mean": 58.568787092415874,
+          "sd": 40.56702766399135,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.8518749999999999,
+          "sd": 0.10627415691771651,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.006875000000000001,
+          "sd": 0.0022160131510697957,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 114.93202168466033,
+          "serpentine": 68.36708107528878,
+          "barrier": 37.13794553684333,
+          "motorway": 13.838100072871057
+        }
+      },
+      "hybrid": {
+        "mean_throughput_mbps": {
+          "mean": 712.8080938881012,
+          "sd": 231.82557569539614,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.0990625,
+          "sd": 0.07637423199936,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.037190625000000005,
+          "sd": 0.020380389752365714,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0060729166666666674,
+          "sd": 0.0017151432213786903,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7664583333333332,
+          "sd": 0.05926425553507773,
+          "n": 8
+        },
+        "training_sd": 0.24174169034493004,
+        "scenario_mbps": {
+          "avenue": 1051.6891344711096,
+          "serpentine": 648.7083315251367,
+          "barrier": 697.4578282270423,
+          "motorway": 453.37708132911615
+        }
+      },
+      "kalman": {
+        "mean_throughput_mbps": {
+          "mean": 720.6073745826268,
+          "sd": 235.56174114119418,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.098125,
+          "sd": 0.0754953877493756,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.05303125,
+          "sd": 0.043214330357119794,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0061171875,
+          "sd": 0.0019700428011575934,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7893749999999999,
+          "sd": 0.11488153836514749,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1065.2941448640397,
+          "serpentine": 602.2613071003435,
+          "barrier": 735.6952307803015,
+          "motorway": 479.1788155858226
+        }
+      },
+      "no_motion": {
+        "mean_throughput_mbps": {
+          "mean": 704.3853983423814,
+          "sd": 232.2227707135544,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.09781250000000001,
+          "sd": 0.07996767390044317,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.043485416666666665,
+          "sd": 0.021141126206091876,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.005526041666666667,
+          "sd": 0.00132094082858357,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7745833333333334,
+          "sd": 0.05082845409838614,
+          "n": 8
+        },
+        "training_sd": 4.469232172272478,
+        "scenario_mbps": {
+          "avenue": 1044.4279607568249,
+          "serpentine": 648.2826199608861,
+          "barrier": 680.954741363255,
+          "motorway": 443.87627128855956
+        }
+      },
+      "no_probing": {
+        "mean_throughput_mbps": {
+          "mean": 689.9675138297341,
+          "sd": 241.88413736409206,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.1028125,
+          "sd": 0.07947363731312276,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.06399687500000001,
+          "sd": 0.03730894663160461,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.006450520833333333,
+          "sd": 0.002199723148953897,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7589583333333333,
+          "sd": 0.07377269626552711,
+          "n": 8
+        },
+        "training_sd": 20.592227575433913,
+        "scenario_mbps": {
+          "avenue": 1043.245265503337,
+          "serpentine": 607.0590370393293,
+          "barrier": 685.5784423437109,
+          "motorway": 423.987310432559
+        }
+      },
+      "no_recovery": {
+        "mean_throughput_mbps": {
+          "mean": 713.6564652319894,
+          "sd": 230.5019617323689,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.10614583333333333,
+          "sd": 0.07801981013697434,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.017241666666666666,
+          "sd": 0.007152929802668608,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.006083333333333333,
+          "sd": 0.0019840634910475866,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.75375,
+          "sd": 0.06479975259603962,
+          "n": 8
+        },
+        "training_sd": 1.9382515318498894,
+        "scenario_mbps": {
+          "avenue": 1051.6891344711096,
+          "serpentine": 652.151992086383,
+          "barrier": 694.0985568496527,
+          "motorway": 456.68617752081246
+        }
+      },
+      "oracle": {
+        "mean_throughput_mbps": {
+          "mean": 760.5235031128393,
+          "sd": 221.79743558984376,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.0740625,
+          "sd": 0.07219687245897251,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.005570312500000001,
+          "sd": 0.0013460580261717653,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1076.2994406268917,
+          "serpentine": 710.0738805619858,
+          "barrier": 755.8046913143144,
+          "motorway": 499.91599994816505
+        }
+      },
+      "periodic": {
+        "mean_throughput_mbps": {
+          "mean": 567.038748423682,
+          "sd": 193.1543380407404,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.12062500000000001,
+          "sd": 0.08428003915518786,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.1072,
+          "sd": 0.0,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.00271875,
+          "sd": 0.00032902724594086215,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.6090625,
+          "sd": 0.04493919503061885,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 844.5533487719886,
+          "serpentine": 515.0779938045976,
+          "barrier": 562.9445549765036,
+          "motorway": 345.5790961416385
+        }
+      },
+      "pilot_adaptive": {
+        "mean_throughput_mbps": {
+          "mean": 703.4810877077473,
+          "sd": 236.66961824154302,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.0884375,
+          "sd": 0.07442562802652629,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.061415625,
+          "sd": 0.031739584730101404,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.0050859375,
+          "sd": 0.001308854418334162,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.7846875,
+          "sd": 0.05458344692827148,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1042.7010282613605,
+          "serpentine": 654.2618736718657,
+          "barrier": 689.9408144968419,
+          "motorway": 427.02063440092127
+        }
+      },
+      "ppo": {
+        "mean_throughput_mbps": {
+          "mean": 331.7569904193452,
+          "sd": 109.36264943053668,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.370625,
+          "sd": 0.234245559494427,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.04710312500000001,
+          "sd": 0.003460863783074974,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.012085937500000001,
+          "sd": 0.001076295678887942,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.3265625,
+          "sd": 0.026724036131221957,
+          "n": 8
+        },
+        "training_sd": 0.0,
+        "scenario_mbps": {
+          "avenue": 489.0346056309431,
+          "serpentine": 314.5314573235536,
+          "barrier": 319.1754334614058,
+          "motorway": 204.28646526147838
+        }
+      },
+      "random": {
+        "mean_throughput_mbps": {
+          "mean": 75.4901500009639,
+          "sd": 40.822161820933985,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.7974999999999999,
+          "sd": 0.1174353925721349,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.024609375000000003,
+          "sd": 0.00015580293184477823,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.013437500000000002,
+          "sd": 0.006258922202972102,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 132.06856541427493,
+          "serpentine": 63.952801710868464,
+          "barrier": 79.614439614209,
+          "motorway": 26.324793264503192
+        }
+      },
+      "rules_only": {
+        "mean_throughput_mbps": {
+          "mean": 716.6135680206688,
+          "sd": 230.36195353160937,
+          "n": 8
+        },
+        "outage_rate": {
+          "mean": 0.1003125,
+          "sd": 0.07807319711106275,
+          "n": 8
+        },
+        "measurement_fraction": {
+          "mean": 0.031871875,
+          "sd": 0.018908961582408488,
+          "n": 8
+        },
+        "switching_fraction": {
+          "mean": 0.005640625,
+          "sd": 0.0017496013576567336,
+          "n": 8
+        },
+        "alignment_accuracy": {
+          "mean": 0.76375,
+          "sd": 0.05225281947280109,
+          "n": 8
+        },
+        "training_sd": null,
+        "scenario_mbps": {
+          "avenue": 1051.92287636593,
+          "serpentine": 652.2526052846064,
+          "barrier": 705.2257486525659,
+          "motorway": 457.0530417795731
+        }
+      }
+    }
+  },
+  "replay": {
+    "source": "recorded-counterfactual",
+    "split_id": "e8356a758a9a825a697aa2fbc2c6c8cc207deee339d5ecb251d55acb829ccf24",
+    "quality": [
+      {
+        "scenario": 4,
+        "rows": 1867,
+        "accepted": 1867,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 72,
+        "tracks": 75,
+        "jumps": 3,
+        "beams": 64,
+        "raw_min": 0.05839759,
+        "raw_max": 0.81552052,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      },
+      {
+        "scenario": 5,
+        "rows": 2300,
+        "accepted": 2300,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 29,
+        "tracks": 29,
+        "jumps": 0,
+        "beams": 64,
+        "raw_min": 0.04921222,
+        "raw_max": 0.72132111,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      },
+      {
+        "scenario": 6,
+        "rows": 915,
+        "accepted": 915,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 12,
+        "tracks": 12,
+        "jumps": 0,
+        "beams": 64,
+        "raw_min": 0.02121877,
+        "raw_max": 0.23732971,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      },
+      {
+        "scenario": 7,
+        "rows": 856,
+        "accepted": 856,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 62,
+        "tracks": 102,
+        "jumps": 40,
+        "beams": 64,
+        "raw_min": 0.06412151,
+        "raw_max": 0.36784354,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      },
+      {
+        "scenario": 8,
+        "rows": 4043,
+        "accepted": 4043,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 83,
+        "tracks": 83,
+        "jumps": 0,
+        "beams": 64,
+        "raw_min": 0.00671475,
+        "raw_max": 0.05351428,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      },
+      {
+        "scenario": 9,
+        "rows": 5964,
+        "accepted": 5964,
+        "rejected": 0,
+        "missing": 0,
+        "invalid_power": 0,
+        "duplicates": 0,
+        "invalid_gps": 0,
+        "sequences": 136,
+        "tracks": 136,
+        "jumps": 0,
+        "beams": 64,
+        "raw_min": 0.006797,
+        "raw_max": 1.05077434,
+        "timestamps": false,
+        "nominal_interval_s": 0.10869565217391305
+      }
+    ],
+    "period": 1,
+    "policies": {
+      "periodic": {
+        "all": {
+          "top1": 1.0,
+          "retention": 1.0,
+          "selected": 0.14632707110572601,
+          "near": 1.0,
+          "reward": 0.10377815255432875,
+          "scan": 0.11775999999999999,
+          "switch": 0.0033634655740981314,
+          "latency_us": 1.2134704224194242,
+          "switched": 0.7311881682822025,
+          "samples": 10007,
+          "tracks": 219,
+          "censored": 0,
+          "switches_s": 6.726931148196262,
+          "recovery_s": null,
+          "recovery_s_n": 0,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 1.0,
+          "track_sd": 0.0
+        },
+        "8": {
+          "top1": 1.0,
+          "retention": 1.0,
+          "selected": 0.02531397850729656,
+          "near": 1.0,
+          "reward": 0.03973571396398039,
+          "scan": 0.11776000000000003,
+          "switch": 0.00322443729903537,
+          "latency_us": 1.2027947547712627,
+          "switched": 0.7009646302250804,
+          "samples": 4043,
+          "tracks": 83,
+          "censored": 0,
+          "switches_s": 6.448874598070739,
+          "recovery_s": null,
+          "recovery_s_n": 0,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 1.0,
+          "track_sd": 0.0
+        },
+        "9": {
+          "top1": 1.0,
+          "retention": 1.0,
+          "selected": 0.22836193585680747,
+          "near": 1.0,
+          "reward": 0.14719256892266852,
+          "scan": 0.11775999999999999,
+          "switch": 0.003457712944332663,
+          "latency_us": 1.220707465394192,
+          "switched": 0.7516767270288397,
+          "samples": 5964,
+          "tracks": 136,
+          "censored": 0,
+          "switches_s": 6.915425888665324,
+          "recovery_s": null,
+          "recovery_s_n": 0,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 1.0,
+          "track_sd": 0.0
+        }
+      },
+      "greedy": {
+        "all": {
+          "top1": 0.07604676726291595,
+          "retention": 0.3928061191763693,
+          "selected": 0.02839729679524333,
+          "near": 0.10812431298091336,
+          "reward": 0.03995553464764907,
+          "scan": 0.004293210752473268,
+          "switch": 0.0009827920455681024,
+          "latency_us": 140.68914757193846,
+          "switched": 0.2136504446887179,
+          "samples": 10007,
+          "tracks": 219,
+          "censored": 211,
+          "switches_s": 1.9655840911362046,
+          "recovery_s": 1.1475409836065573,
+          "recovery_s_n": 61,
+          "prior_top3": 0.09941123188405797,
+          "prior_top3_n": 8832,
+          "track_mean": 0.38962955529974375,
+          "track_sd": 0.09912378847455504
+        },
+        "8": {
+          "top1": 0.07618105367301509,
+          "retention": 0.4856103407141524,
+          "selected": 0.010653197631709127,
+          "near": 0.11254019292604502,
+          "reward": 0.020649312213903467,
+          "scan": 0.003607182785060598,
+          "switch": 0.0006451150136037596,
+          "latency_us": 141.90170659969053,
+          "switched": 0.14024239426168686,
+          "samples": 4043,
+          "tracks": 83,
+          "censored": 75,
+          "switches_s": 1.290230027207519,
+          "recovery_s": 1.4805097451274358,
+          "recovery_s_n": 29,
+          "prior_top3": 0.1078174949142691,
+          "prior_top3_n": 3441,
+          "track_mean": 0.4895164269288481,
+          "track_sd": 0.06001061900655373
+        },
+        "9": {
+          "top1": 0.07595573440643863,
+          "retention": 0.3298940689286736,
+          "selected": 0.04042603470908786,
+          "near": 0.10513078470824949,
+          "reward": 0.05304323707884181,
+          "scan": 0.004758269617706237,
+          "switch": 0.001211703554661301,
+          "latency_us": 139.8671529124479,
+          "switched": 0.26341381623071763,
+          "samples": 5964,
+          "tracks": 136,
+          "censored": 136,
+          "switches_s": 2.423407109322602,
+          "recovery_s": 0.845788043478261,
+          "recovery_s_n": 32,
+          "prior_top3": 0.09404563160823595,
+          "prior_top3_n": 5391,
+          "track_mean": 0.3286691851143345,
+          "track_sd": 0.06165244514688748
+        }
+      },
+      "bandit": {
+        "all": {
+          "top1": 0.2617167982412311,
+          "retention": 0.5717496856719758,
+          "selected": 0.04830936696844352,
+          "near": 0.3269711202158489,
+          "reward": 0.05999893537307548,
+          "scan": 0.010279324472868992,
+          "switch": 0.0032692315379234532,
+          "latency_us": 159.43779365877677,
+          "switched": 0.7107025082442291,
+          "samples": 10007,
+          "tracks": 219,
+          "censored": 58,
+          "switches_s": 6.538463075846907,
+          "recovery_s": 1.8482362592288764,
+          "recovery_s_n": 265,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.5647069400296629,
+          "track_sd": 0.21018319232520266
+        },
+        "8": {
+          "top1": 0.40910215186742516,
+          "retention": 0.7204396221039584,
+          "selected": 0.0166915265479135,
+          "near": 0.4887459807073955,
+          "reward": 0.030707382090554923,
+          "scan": 0.011845995547860498,
+          "switch": 0.003416720257234727,
+          "latency_us": 159.2474647718402,
+          "switched": 0.7427652733118971,
+          "samples": 4043,
+          "tracks": 83,
+          "censored": 0,
+          "switches_s": 6.833440514469453,
+          "recovery_s": 2.0665269774751187,
+          "recovery_s_n": 83,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.7250617972974566,
+          "track_sd": 0.12096744876559498
+        },
+        "9": {
+          "top1": 0.16180415828303152,
+          "retention": 0.47095266806726327,
+          "selected": 0.06974312431589537,
+          "near": 0.21730382293762576,
+          "reward": 0.07985570095342938,
+          "scan": 0.009217276995305165,
+          "switch": 0.00316924882629108,
+          "latency_us": 159.56681775164807,
+          "switched": 0.6889671361502347,
+          "samples": 5964,
+          "tracks": 136,
+          "censored": 58,
+          "switches_s": 6.338497652582159,
+          "recovery_s": 1.748686096512184,
+          "recovery_s_n": 182,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.4668433139029947,
+          "track_sd": 0.19233299551337024
+        }
+      },
+      "dqn": {
+        "all": {
+          "top1": 0.04007194963525532,
+          "retention": 0.3901958743752789,
+          "selected": 0.036071470624562806,
+          "near": 0.07115019486359549,
+          "reward": 0.04416882540217003,
+          "scan": 0.0,
+          "switch": 0.0007520335764964525,
+          "latency_us": 555.0057557617403,
+          "switched": 0.16348556010792445,
+          "samples": 10007,
+          "tracks": 219,
+          "censored": 216,
+          "switches_s": 1.5040671529929048,
+          "recovery_s": 0.9890191423059802,
+          "recovery_s_n": 293,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.38773415904937003,
+          "track_sd": 0.0936501832569568
+        },
+        "8": {
+          "top1": 0.035864457086322035,
+          "retention": 0.476554516114704,
+          "selected": 0.010752890443977245,
+          "near": 0.06356665842196389,
+          "reward": 0.020862400599094957,
+          "scan": 0.0,
+          "switch": 0.0007133811526094484,
+          "latency_us": 551.2637396082406,
+          "switched": 0.15508285926292356,
+          "samples": 4043,
+          "tracks": 83,
+          "censored": 80,
+          "switches_s": 1.4267623052188967,
+          "recovery_s": 0.8800419067574647,
+          "recovery_s_n": 83,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.4798208272192681,
+          "track_sd": 0.05432009140666402
+        },
+        "9": {
+          "top1": 0.042924211938296444,
+          "retention": 0.3316532874281803,
+          "selected": 0.05323495480801475,
+          "near": 0.07629107981220658,
+          "reward": 0.05996826797072008,
+          "scan": 0.0,
+          "switch": 0.0007782360831656606,
+          "latency_us": 557.5424712729072,
+          "switched": 0.16918175720992623,
+          "samples": 5964,
+          "tracks": 136,
+          "censored": 136,
+          "switches_s": 1.5564721663313212,
+          "recovery_s": 1.0320910973084885,
+          "recovery_s_n": 210,
+          "prior_top3": null,
+          "prior_top3_n": 0,
+          "track_mean": 0.3315342071515647,
+          "track_sd": 0.06304609319848026
+        }
+      }
+    }
+  }
+}

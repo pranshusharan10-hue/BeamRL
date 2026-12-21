@@ -25,7 +25,7 @@ metrics = summarize(rows, cfg.dt_s)
 
 ## Replay and future services
 
-The proposed `recordings.RecordedTrajectory` protocol identifies the scenario, trajectory and partition. Its ordered `RecordedFrame` samples pair times and positions with dBm vectors and availability masks. The sample method intersects the paid request with recorded availability. Missing values are NaN at the adapter boundary. Convert these to masked finite observations before policy use. Check the checkpoint contract and map units, codebook order and sensor noise explicitly. No DeepSense schema has been inspected. Use separate recorded-data manifests and reports.
+The proposed `recordings.RecordedTrajectory` protocol describes calibrated dBm frames and availability masks. Phase 3 uses a separate `research.data.Track` type for native uncalibrated [DeepSense arrays](deepsense.md). The replay action budget intersects available measurements with a paid request. Never pass these values into the dBm contract. The [Phase 4 artifact guide](research.md) lists separate simulation and replay results.
 
 Currently `BeamEnv.reset` builds poses and a synthetic `Channel`, and `step` queries `snapshot(t, pose)`. A replay adapter can supply aligned, timestamped poses and beam measurements at that boundary. Check array orientation, beam IDs, calibration, units and temporal alignment first. Use recorded sensor errors once. Only expose measurements after paying for the requested probes. Sparse recordings cannot establish counterfactual rewards or oracle labels for unobserved actions. Restrict evaluation to supported actions or mark these metrics unavailable. Keep synthetic and recorded results separate.
 

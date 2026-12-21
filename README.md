@@ -2,7 +2,13 @@
 
 **Intelligent mmWave beam management for high-mobility vehicular networks**
 
-BeamRL asks how a moving receiver should divide each decision interval between measuring beams, switching beams and carrying traffic. Phase 2 combines a single-vehicle, single-roadside-unit (RSU) simulator with DQN, PPO, adaptive probing, classical trackers and a contextual bandit. The Gymnasium task is partially observed. All experiments are synthetic. Model files and generated reports stay local.
+BeamRL asks how a moving receiver should divide each decision interval between measuring beams, switching beams and carrying traffic. A Gymnasium simulator supports DQN, PPO, adaptive probing, classical trackers and a contextual bandit. Phase 3 adds a separate counterfactual replay environment for recorded DeepSense 6G measurements.
+
+**Phase 3 results** · On four new synthetic routes Kalman tracking led at 720.61 simulated Mbit/s. The motion-assisted hybrid averaged 712.81 with 3.72% measurement time. Removing the learned decision improved average throughput slightly. A separate replay DQN retained 39.02% of the strongest raw measurement on held-out scenarios 8 and 9. Replay has no calibrated throughput metric.
+
+- [Research protocol, findings and commands](docs/research.md)
+- [DeepSense sources, acquisition and replay](docs/deepsense.md)
+- [Aggregate results for downstream use](docs/results.json)
 
 **Pilot finding** · Over eight paired synthetic episodes, Kalman tracking averaged 747.43 Mbit/s, adaptive DQN 730.59 and DQN 681.91. PPO swept every interval. These estimates cover four routes and one training seed. See the [pilot report](docs/pilot.md) for variability, costs and limitations.
 
@@ -116,10 +122,11 @@ The script compares every complete trace twice per scenario and policy, then sav
 | `rl/settings`, `rl/training`, `rl/cli` | Route manifests, SB3 training and checkpoint lifecycle |
 | `rl/policies`, `rl/benchmark`, `rl/charts` | Trackers, frozen evaluation, validation selection and figures |
 | `recordings` | Proposed interfaces for time-ordered recorded measurements |
+| `research` | Source verification, native measurement replay, multi-seed studies, ablations and reporting |
 
 1. **Phase 1** builds and verifies the simulation foundation.
 2. **Phase 2** adds DQN, PPO, classical and ML comparisons and training workflows.
-3. **Phase 3** integrates DeepSense 6G replay and tests generalisation, robustness and ablations.
+3. **Phase 3** integrates DeepSense 6G replay and tests generalisation, robustness and ablations. Recorded data, weights and local traces stay outside Git.
 4. **Phase 4** adds FastAPI inference, Next.js visualisation, deployment, CI/CD and release documentation.
 
 [Integration notes](docs/integration.md) describe current and future boundaries. The locked environment uses CPU PyTorch, Stable-Baselines3, SciPy, NumPy, Gymnasium, Pydantic and Matplotlib. No GPU, cloud service or credentials are required.

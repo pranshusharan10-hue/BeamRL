@@ -135,26 +135,51 @@ class TrainingEnv(gym.Env):
         obs, reward, ended, cut, info = self.inner.step(action)
         if ended or cut:
             self.completed = (self.route, self.episode_seed)
-        return obs, reward, ended, cut, info
+        return obs, reward * self.settings.reward_scale, ended, cut, info
 
 
 def validate(model, short: bool) -> dict:
     rewards = []
     rates = []
+    observations = []
+    actions = []
+    outages = []
+    overhead = []
     for _, c, seed in SPLITS.episodes("validation"):
         env = BeamEnv(c)
         obs, _ = env.reset(seed=seed)
         total = 0
         for _ in range(32 if short else c.horizon):
+            observations.append(obs)
             action, _ = model.predict(obs, deterministic=True)
+            actions.append(int(action))
             obs, r, end, cut, _ = env.step(int(action))
             total += r
             rates.append(env.diagnostics().reward.effective_se)
+            outages.append(env.diagnostics().reward.outage)
+            overhead.append(env.diagnostics().budget.measurement_s / c.dt_s)
             if end or cut:
                 break
         rewards.append(total)
+    counts = np.bincount(actions, minlength=model.action_space.n)
+    extra = {}
+    if isinstance(model, PPO):
+        with torch.no_grad():
+            x = torch.as_tensor(np.stack(observations), device=model.device)
+            dist = model.policy.get_distribution(x).distribution
+            extra.update(
+                sweep_probability=float(dist.probs[:, -1].mean()),
+                entropy=float(dist.entropy().mean()),
+            )
     return dict(
-        mean_return=float(np.mean(rewards)), mean_se=float(np.mean(rates)), decisions=len(rates)
+        action_counts=counts.tolist(),
+        sweep_fraction=float(counts[-1] / len(actions)),
+        outage=float(np.mean(outages)),
+        measurement_fraction=float(np.mean(overhead)),
+        **extra,
+        mean_return=float(np.mean(rewards)),
+        mean_se=float(np.mean(rates)),
+        decisions=len(rates),
     )
 
 
@@ -205,7 +230,7 @@ class Recorder(BaseCallback):
                 self.event(
                     "episode",
                     worker=i,
-                    episode_return=episode["r"],
+                    episode_return=episode["r"] / self.settings.reward_scale,
                     length=episode["l"],
                     route=route,
                     seed=seed,
