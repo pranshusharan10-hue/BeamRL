@@ -2,7 +2,9 @@
 
 **Intelligent mmWave beam management for high-mobility vehicular networks**
 
-BeamRL asks how a moving receiver should divide each decision interval between measuring beams, switching beams and carrying traffic. Phase 1 provides a single-vehicle, single-roadside-unit (RSU) simulator, a partially observed Gymnasium environment and three reference policies. All results are synthetic. No trained agent or recorded measurement dataset is included.
+BeamRL asks how a moving receiver should divide each decision interval between measuring beams, switching beams and carrying traffic. Phase 2 combines a single-vehicle, single-roadside-unit (RSU) simulator with DQN, PPO, adaptive probing, classical trackers and a contextual bandit. The Gymnasium task is partially observed. All experiments are synthetic. Model files and generated reports stay local.
+
+**Pilot finding** · Over eight paired synthetic episodes, Kalman tracking averaged 747.43 Mbit/s, adaptive DQN 730.59 and DQN 681.91. PPO swept every interval. These estimates cover four routes and one training seed. See the [pilot report](docs/pilot.md) for variability, costs and limitations.
 
 ## Run on Windows
 
@@ -18,7 +20,19 @@ uv sync --locked --managed-python
 .\.venv\Scripts\beamrl.exe simulate --scenario blockage --policy periodic --period 10 --seed 42
 ```
 
-The CLI writes JSON event records to stdout and errors to stderr. The example produces these local files in `artifacts/blockage-periodic-42/`.
+## Train and evaluate
+
+After setup, use fresh run directories. The following short jobs check integration. [Training and benchmarking instructions](docs/training.md) cover pilot budgets, resumption, GPU setup, the [optional Kaggle notebook](notebooks/kaggle.ipynb) and algorithm details.
+
+```powershell
+.\.venv\Scripts\beamrl-rl.exe train dqn --profile smoke --run artifacts/quick/dqn
+.\.venv\Scripts\beamrl-rl.exe train ppo --profile smoke --run artifacts/quick/ppo
+.\.venv\Scripts\beamrl-rl.exe evaluate --run artifacts/quick/dqn --split validation
+```
+
+## Simulation outputs
+
+The simulation CLI writes JSON event records to stdout and errors to stderr. The example produces these local files in `artifacts/blockage-periodic-42/`.
 
 - `episode.png` shows the road, RSU, active and best beams, SNR, outage threshold, effective rate, obstruction intervals and observed recoveries.
 - `report.json` includes the validated configuration, policy settings, seeds, package version and summary metrics.
@@ -99,10 +113,13 @@ The script compares every complete trace twice per scenario and policy, then sav
 | `simulation`, `observations` | Action timing, reward, sensor noise and causal memory |
 | `environments`, `baselines` | Gymnasium lifecycle and observation-only policy interface |
 | `evaluation`, `plots`, `cli` | Offline labels, metrics, reports and command line |
+| `rl/settings`, `rl/training`, `rl/cli` | Route manifests, SB3 training and checkpoint lifecycle |
+| `rl/policies`, `rl/benchmark`, `rl/charts` | Trackers, frozen evaluation, validation selection and figures |
+| `recordings` | Proposed interfaces for time-ordered recorded measurements |
 
 1. **Phase 1** builds and verifies the simulation foundation.
 2. **Phase 2** adds DQN, PPO, classical and ML comparisons and training workflows.
 3. **Phase 3** integrates DeepSense 6G replay and tests generalisation, robustness and ablations.
 4. **Phase 4** adds FastAPI inference, Next.js visualisation, deployment, CI/CD and release documentation.
 
-[Integration notes](docs/integration.md) describe the future boundaries. Phase 1 runs locally on CPU with NumPy, Gymnasium, Pydantic and Matplotlib. No GPU, cloud service or credentials are required.
+[Integration notes](docs/integration.md) describe current and future boundaries. The locked environment uses CPU PyTorch, Stable-Baselines3, SciPy, NumPy, Gymnasium, Pydantic and Matplotlib. No GPU, cloud service or credentials are required.

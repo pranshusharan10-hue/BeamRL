@@ -22,6 +22,10 @@ htmlcov/
 *.npz
 *.npy
 *.pt
+*.zip
+*.pkl
+*.ckpt
+*.tar.gz
 *.pth
 *.onnx
 *.safetensors

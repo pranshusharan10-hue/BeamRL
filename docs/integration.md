@@ -4,7 +4,7 @@
 
 Pass a fresh `BeamEnv(config)` to each worker. A policy consumes a flat float32 observation and returns a discrete integer action. The default mapping is 218 inputs and 67 actions. Obtain sizes from the spaces and feature offsets from `env.layout`. Keep feature order, history length, codebook, time step and cost settings fixed when comparing checkpoints. Give every method the same reset distribution and charge acquisition from step zero.
 
-The lightweight evaluator calls `policy(obs, step_index)`. Wrap a deterministic network prediction to return its integer action. Reset recurrent state between episodes. Training loops should use Gymnasium directly and preserve termination versus truncation for bootstrapping. Fit any learned preprocessing only on training data. Use the same evaluator for classical methods, DQN and PPO. Stable-Baselines3 integration is planned and has not been tested in Phase 1.
+The lightweight evaluator calls `policy(obs, step_index)`. The Phase 2 `Agent` protocol adds reset, name and a decision reason. `Learned` wraps deterministic Stable-Baselines3 prediction. Training uses SB3 monitored vector environments and retains Gymnasium termination and truncation semantics. Fit learned preprocessing only on training data. [Training details](training.md) cover the benchmark and checkpoint contracts.
 
 ```python
 from beamrl.baselines import reference
@@ -24,6 +24,8 @@ metrics = summarize(rows, cfg.dt_s)
 - Keep simulation on CPU. Introduce framework and GPU dependencies in a separate training environment for local or optional Kaggle runs. Export checkpoint, normalisation state, configuration, observation layout, action mapping, library versions, split manifest, seeds and Git revision together. Validate predictions on a fixed observation fixture before serving.
 
 ## Replay and future services
+
+The proposed `recordings.RecordedTrajectory` protocol identifies the scenario, trajectory and partition. Its ordered `RecordedFrame` samples pair times and positions with dBm vectors and availability masks. The sample method intersects the paid request with recorded availability. Missing values are NaN at the adapter boundary. Convert these to masked finite observations before policy use. Check the checkpoint contract and map units, codebook order and sensor noise explicitly. No DeepSense schema has been inspected. Use separate recorded-data manifests and reports.
 
 Currently `BeamEnv.reset` builds poses and a synthetic `Channel`, and `step` queries `snapshot(t, pose)`. A replay adapter can supply aligned, timestamped poses and beam measurements at that boundary. Check array orientation, beam IDs, calibration, units and temporal alignment first. Use recorded sensor errors once. Only expose measurements after paying for the requested probes. Sparse recordings cannot establish counterfactual rewards or oracle labels for unobserved actions. Restrict evaluation to supported actions or mark these metrics unavailable. Keep synthetic and recorded results separate.
 
