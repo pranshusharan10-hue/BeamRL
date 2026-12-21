@@ -115,6 +115,9 @@ def measure(track, median, policy, model=None, bandit=None, period=1, learn=Fals
             action = bandit.act(x, learn)
         elif policy == "dqn":
             action = int(model.predict(obs, deterministic=True)[0])
+        elif policy in ("ranker", "anchor"):
+            ranking = model.rank(obs, env.layout, t) if policy == "ranker" else ()
+            action = 66 if t % period == 0 else (int(ranking[0]) + 1 if len(ranking) else 0)
         else:
             raise ValueError("unknown recorded policy")
         us = (perf_counter() - start) * 1e6
@@ -146,6 +149,7 @@ def measure(track, median, policy, model=None, bandit=None, period=1, learn=Fals
                 retention=ratio,
                 near=ratio >= 0.9,
                 top1=info["beam"] == d.best,
+                **(dict(prior_top1=int(ranking[0]) == d.best) if policy == "ranker" else {}),
                 prior_top3=d.best in ranking[:3] if len(ranking) >= 3 else None,
                 reward=reward,
                 scan=info["measurement_s"] / DT,

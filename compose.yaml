@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    environment:
+      BEAMRL_ORIGINS: ${BEAMRL_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    ports: ["127.0.0.1:8765:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL-http://127.0.0.1:8765}
+    ports: ["127.0.0.1:3000:8080"]
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/release/index.json"]
+      interval: 5s
+      retries: 10

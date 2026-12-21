@@ -1,0 +1,36 @@
+{
+  "name": "beamrl-web",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "scripts": {
+    "prebuild": "node notices.mjs",
+    "predev": "node notices.mjs",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "lint": "eslint app tests",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.tsx",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "lucide-react": "^0.577.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@playwright/test": "^1.56.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tsx": "^4.20.0",
+    "serve": "^14.2.4",
+    "prettier": "^3.6.0"
+  }
+}

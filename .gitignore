@@ -39,3 +39,13 @@ htmlcov/
 credentials*.json
 kaggle.json
 secrets/
+node_modules/
+.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+.vercel/
+*.har
+frontend/public/notices.txt

@@ -1,8 +1,88 @@
 # BeamRL
 
-**Intelligent mmWave beam management for high-mobility vehicular networks**
+**Intelligent mmWave beam management for high-mobility vehicular networks** · 1.0.0-rc.1
 
-BeamRL asks how a moving receiver should divide each decision interval between measuring beams, switching beams and carrying traffic. A Gymnasium simulator supports DQN, PPO, adaptive probing, classical trackers and a contextual bandit. Phase 3 adds a separate counterfactual replay environment for recorded DeepSense 6G measurements.
+A car passes a roadside transmitter. Should its receiver keep the current beam, steer using motion, probe nearby directions or spend most of the next slot sweeping all 64 beams? BeamRL lets you watch that decision and compare the resulting airtime, outages and estimated rates.
+
+![BeamRL overview with an actual synthetic receiver trace](docs/overview.png)
+
+[Final experiments](docs/final.md) · [API and deployment](docs/release.md) · [Interview guide](docs/interview.md) · [Sources and licenses](docs/attribution.md) · [Machine-readable results](frontend/public/release/report.json)
+
+## Try the lab
+
+For a standalone demo with Node 24, run the following from the root in PowerShell. No Python environment, training or dataset download is required.
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev -- --hostname 127.0.0.1
+```
+
+Open [Simulation lab](http://127.0.0.1:3000/#lab), keep Urban crossing and compare Kalman with Candidate PPO. Pause at 2.00 s during the 38 dB obstruction. Watch the receiver's beam, scan time, switching delay and estimated data rate. The public demo includes 52 real simulator traces. The DeepSense tab uses aggregate recorded-power metrics.
+
+For fresh simulations, start both services from the root with `docker compose up --build -d --wait`, or run the following in separate PowerShell terminals with uv and Node installed. Stop an existing frontend on port 3000 first.
+
+```powershell
+.\scripts\start-api.ps1
+```
+
+```powershell
+.\scripts\start-web.ps1 -Connected
+```
+
+Use the same lab link and select **Run simulation**. The UI labels a newly computed episode separately from replay. [OpenAPI](http://127.0.0.1:8765/docs) covers `/api/v1`. [Operation and release checks](docs/release.md) include Unix commands, environment limits, Docker, frontend tests and the Vercel static export. Public deployment is owner-controlled.
+
+![Comparison with a shared timeline, measured scan times and blockage windows in simulation](docs/lab.png)
+
+## What the experiments found
+
+Four new synthetic routes, eight paired environment seeds, 400 decisions per episode, 13 policies and 136 runs including repeated training seeds. Throughput is an idealized 100 MHz estimate. The oracle uses privileged labels.
+
+| Controller | Estimated Mbps | Outage | Scan time |
+|---|---:|---:|---:|
+| Kalman | 718.59 | 9.94% | 5.612% |
+| Always accept the proposal | 712.40 | 12.19% | 0.000% |
+| Candidate PPO | 711.98 | 12.23% | 0.013% |
+| Candidate rules | 707.55 | 9.53% | 8.092% |
+| Hybrid rules | 704.97 | 10.38% | 3.263% |
+| Hybrid BeamRL | 699.82 | 10.58% | 3.891% |
+| Contextual bandit | 681.67 | 11.03% | 5.468% |
+| Pilot DQN | 652.16 | 13.37% | 10.372% |
+| Pilot PPO | 264.54 | 8.25% | 64.000% |
+
+**The proposal did most of the work.** PPO accepted it 99.94% of the time. The learned method beat signal-based candidate rules by 4.43 estimated Mbps but trailed unconditional acceptance by 0.41 and Kalman by 6.61. The four-choice controller retained every primitive cost. Training convergence and a statistical advantage remain unproven.
+
+**Recorded replay tells a different story.** Across 22,828 valid DeepSense samples, scenarios 4–6 supplied training, 7 validation, 8–9 follow-up and 1–3 the newly reserved evaluation. On 6,883 new samples, supervised pre-scan ranking scored 23.77% top-1 and 54.29% top-3. Including one paid sweep every five rows raised selected-beam accuracy to 41.73%. Holding between the same sweeps achieved 39.84% accuracy and retained more power (83.38% versus 82.56%). These measurements support relative power comparisons only. See [the source and citations](docs/deepsense.md).
+
+The simplified channel and 20 ms interval do not establish hardware fidelity or full 3GPP compliance. The synthetic 64-element and recorded 16-element codebooks are different. No live-network throughput or successful simulation-to-hardware transfer is claimed.
+
+## Architecture and contributions
+
+```mermaid
+flowchart LR
+  S[Motion and channel] --> E[Gymnasium receiver]
+  E --> P[Trackers, bandits, DQN and PPO]
+  P --> E
+  E --> B[Paired synthetic trials]
+  D[Private DeepSense arrays] --> R[Native replay and ranking]
+  B --> A[Verified release artifacts]
+  R -->|Aggregates only| A
+  A --> W[Next.js static explorer]
+  P -->|Numeric weights| F[Bounded FastAPI simulation]
+  F --> E
+  F -->|Computed trace| W
+```
+
+- Implemented an overhead-aware receiver, separate random streams, paired evaluation and post-action oracle diagnostics.
+- Compared a causal proposal controller against rules and unconditional acceptance, then isolated the value of supervised prediction with an equal-scan replay baseline.
+- Separated offline PyTorch and Stable-Baselines3 training from data-only NumPy inference. The public site uses Next.js, strict TypeScript, validated JSON, self-hosted fonts and SVG. No external inference service is required.
+- Added checksummed assets, GitHub Actions, production containers and tests covering browser playback, connected execution and missing-backend recovery.
+
+## Reproduce and verify
+
+After the Python setup below, `python scripts/verify_release.py` in the project environment verifies the public package. [Full reproduction commands](docs/final.md) include `python -m beamrl.final.train --seconds 1500` and `python -m beamrl.final.rank --seconds 300`, with prerequisites for the private research workflow. [Verification record](docs/checks.md) lists the local checks and scope.
+
+## Earlier experiments
 
 **Phase 3 results** · On four new synthetic routes Kalman tracking led at 720.61 simulated Mbit/s. The motion-assisted hybrid averaged 712.81 with 3.72% measurement time. Removing the learned decision improved average throughput slightly. A separate replay DQN retained 39.02% of the strongest raw measurement on held-out scenarios 8 and 9. Replay has no calibrated throughput metric.
 
@@ -110,7 +190,7 @@ uv pip check --python .\.venv\Scripts\python.exe
 
 The script compares every complete trace twice per scenario and policy, then saves `artifacts/matrix.json`. The policies are `hold` (keep the initial beam), `random` (uniform direct selection each step) and `periodic` (sweep on step zero and every period, otherwise hold). The offline best beam is a diagnostic label. It never acts for the receiver.
 
-## Architecture and roadmap
+## Python module guide
 
 | Module in `src/beamrl` | Responsibility |
 | --- | --- |
@@ -127,6 +207,6 @@ The script compares every complete trace twice per scenario and policy, then sav
 1. **Phase 1** builds and verifies the simulation foundation.
 2. **Phase 2** adds DQN, PPO, classical and ML comparisons and training workflows.
 3. **Phase 3** integrates DeepSense 6G replay and tests generalisation, robustness and ablations. Recorded data, weights and local traces stay outside Git.
-4. **Phase 4** adds FastAPI inference, Next.js visualisation, deployment, CI/CD and release documentation.
+4. **Phase 4** adds FastAPI inference, Next.js visualisation, deployment configuration, CI and release documentation.
 
 [Integration notes](docs/integration.md) describe current and future boundaries. The locked environment uses CPU PyTorch, Stable-Baselines3, SciPy, NumPy, Gymnasium, Pydantic and Matplotlib. No GPU, cloud service or credentials are required.

@@ -21,20 +21,20 @@ CITATIONS = [
 ]
 
 
-def verify(name: str, blob: bytes):
-    size, expected = FILES[name]
+def verify(name: str, blob: bytes, files=FILES):
+    size, expected = files[name]
     digest = hashlib.sha1(f"blob {size}\0".encode() + blob).hexdigest()
     if size != len(blob) or digest != expected:
         raise ValueError(f"unexpected content for {name}")
     return hashlib.sha256(blob).hexdigest()
 
 
-def fetch(name):
-    path = ROOT / name
+def fetch(name, root=ROOT, files=FILES):
+    path = root / name
     if not path.exists():
         with urlopen(BASE + name, timeout=45) as response:
-            data = response.read(FILES[name][0] + 1)
-        verify(name, data)
+            data = response.read(files[name][0] + 1)
+        verify(name, data, files)
         temp = path.with_suffix(".part")
         temp.write_bytes(data)
         temp.replace(path)
@@ -42,7 +42,7 @@ def fetch(name):
         name=name,
         url=BASE + name,
         bytes=path.stat().st_size,
-        sha256=verify(name, path.read_bytes()),
+        sha256=verify(name, path.read_bytes(), files),
         acquired_utc=datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat(),
     )
 

@@ -23,7 +23,7 @@ metrics = summarize(rows, cfg.dt_s)
 - Pair evaluation seeds across methods, and vary training and policy seeds independently. Report distributions and uncertainty across independent episodes. The small verification matrix only checks repeatability.
 - Keep simulation on CPU. Introduce framework and GPU dependencies in a separate training environment for local or optional Kaggle runs. Export checkpoint, normalisation state, configuration, observation layout, action mapping, library versions, split manifest, seeds and Git revision together. Validate predictions on a fixed observation fixture before serving.
 
-## Replay and future services
+## Replay and service boundaries
 
 The proposed `recordings.RecordedTrajectory` protocol describes calibrated dBm frames and availability masks. Phase 3 uses a separate `research.data.Track` type for native uncalibrated [DeepSense arrays](deepsense.md). The replay action budget intersects available measurements with a paid request. Never pass these values into the dBm contract. The [Phase 4 artifact guide](research.md) lists separate simulation and replay results.
 
@@ -31,4 +31,4 @@ Currently `BeamEnv.reset` builds poses and a synthetic `Channel`, and `step` que
 
 For more vehicles or RSUs, index poses by vehicle and channel state by link. Add explicit resource allocation, interference and handover rules before sharing an interval. The current decision budget applies to one receiver.
 
-A future FastAPI service can load the versioned preprocessing and checkpoint, validate observation dimensions and return an action. Keep per-session receiver history separate. Next.js can display time-aligned evaluation traces and config metadata through an offline endpoint. Exclude oracle labels, latent channel data and future events from the inference endpoint. No services are started by this package.
+The [versioned API](release.md) validates each observation and builds a fresh controller for every call. Only the synthetic simulator can execute online. The Next.js client also reads a static [manifest](../frontend/public/release/index.json). Keep diagnostic fields, future samples and privileged labels outside policy inputs.

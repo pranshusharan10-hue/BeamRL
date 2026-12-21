@@ -1,0 +1,355 @@
+{
+  "bandit": {
+    "shape": [
+      5,
+      9
+    ],
+    "sha256": "15347b6203e66bc617ca51139c46a90464339b7a615600590970ff5e57c1f0a2",
+    "seed": 100000,
+    "steps": 4800,
+    "source": "synthetic",
+    "compatibility": {
+      "beams": 64,
+      "elements": 64,
+      "spacing": 0.5,
+      "dt_s": 0.02,
+      "features": [
+        "active",
+        "history",
+        "measurements",
+        "signal",
+        "position",
+        "velocity",
+        "trend"
+      ],
+      "history": 5,
+      "age_limit": 50,
+      "control": {
+        "initial_beam": null,
+        "probe_radius": 2,
+        "pilot_s": 0.0002,
+        "switch_s": 0.0005,
+        "outage_db": 0.0,
+        "outage_penalty": 1.0
+      },
+      "layout": {
+        "active": [
+          0,
+          1
+        ],
+        "history": [
+          1,
+          11
+        ],
+        "measurements": [
+          11,
+          203
+        ],
+        "signal": [
+          203,
+          213
+        ],
+        "position": [
+          213,
+          215
+        ],
+        "velocity": [
+          215,
+          217
+        ],
+        "trend": [
+          217,
+          218
+        ]
+      },
+      "schema": "synthetic-v1",
+      "actions": 67
+    },
+    "format": "little-endian float64",
+    "version": 1
+  },
+  "dqn": {
+    "shape": [
+      218,
+      64,
+      64,
+      67
+    ],
+    "sha256": "f90a4619904812a67f859564d4edfb0ef98e43148bc6433d485012bb185377dc",
+    "seed": 7,
+    "steps": 32768,
+    "source": "synthetic",
+    "compatibility": {
+      "beams": 64,
+      "elements": 64,
+      "spacing": 0.5,
+      "dt_s": 0.02,
+      "features": [
+        "active",
+        "history",
+        "measurements",
+        "signal",
+        "position",
+        "velocity",
+        "trend"
+      ],
+      "history": 5,
+      "age_limit": 50,
+      "control": {
+        "initial_beam": null,
+        "probe_radius": 2,
+        "pilot_s": 0.0002,
+        "switch_s": 0.0005,
+        "outage_db": 0.0,
+        "outage_penalty": 1.0
+      },
+      "layout": {
+        "active": [
+          0,
+          1
+        ],
+        "history": [
+          1,
+          11
+        ],
+        "measurements": [
+          11,
+          203
+        ],
+        "signal": [
+          203,
+          213
+        ],
+        "position": [
+          213,
+          215
+        ],
+        "velocity": [
+          215,
+          217
+        ],
+        "trend": [
+          217,
+          218
+        ]
+      },
+      "schema": "synthetic-v1",
+      "actions": 67
+    },
+    "format": "little-endian float32",
+    "version": 1
+  },
+  "ppo": {
+    "shape": [
+      218,
+      64,
+      64,
+      67
+    ],
+    "sha256": "7392afc182bf0a53e384205f9cb5af8721ce08be3282d7575de8a00e78f507d2",
+    "seed": 7,
+    "steps": 32768,
+    "source": "synthetic",
+    "compatibility": {
+      "beams": 64,
+      "elements": 64,
+      "spacing": 0.5,
+      "dt_s": 0.02,
+      "features": [
+        "active",
+        "history",
+        "measurements",
+        "signal",
+        "position",
+        "velocity",
+        "trend"
+      ],
+      "history": 5,
+      "age_limit": 50,
+      "control": {
+        "initial_beam": null,
+        "probe_radius": 2,
+        "pilot_s": 0.0002,
+        "switch_s": 0.0005,
+        "outage_db": 0.0,
+        "outage_penalty": 1.0
+      },
+      "layout": {
+        "active": [
+          0,
+          1
+        ],
+        "history": [
+          1,
+          11
+        ],
+        "measurements": [
+          11,
+          203
+        ],
+        "signal": [
+          203,
+          213
+        ],
+        "position": [
+          213,
+          215
+        ],
+        "velocity": [
+          215,
+          217
+        ],
+        "trend": [
+          217,
+          218
+        ]
+      },
+      "schema": "synthetic-v1",
+      "actions": 67
+    },
+    "format": "little-endian float32",
+    "version": 1
+  },
+  "candidate": {
+    "shape": [
+      12,
+      32,
+      32,
+      4
+    ],
+    "sha256": "58e3fb1bd241e4f832406d2c48d6a824b77061fbaf006d6b9cd6de641adaf9f3",
+    "seed": 43,
+    "steps": 8192,
+    "source": "synthetic",
+    "compatibility": {
+      "beams": 64,
+      "elements": 64,
+      "spacing": 0.5,
+      "dt_s": 0.02,
+      "features": [
+        "active",
+        "history",
+        "measurements",
+        "signal",
+        "position",
+        "velocity",
+        "trend"
+      ],
+      "history": 5,
+      "age_limit": 50,
+      "control": {
+        "initial_beam": null,
+        "probe_radius": 2,
+        "pilot_s": 0.0002,
+        "switch_s": 0.0005,
+        "outage_db": 0.0,
+        "outage_penalty": 1.0
+      },
+      "layout": {
+        "active": [
+          0,
+          1
+        ],
+        "history": [
+          1,
+          11
+        ],
+        "measurements": [
+          11,
+          203
+        ],
+        "signal": [
+          203,
+          213
+        ],
+        "position": [
+          213,
+          215
+        ],
+        "velocity": [
+          215,
+          217
+        ],
+        "trend": [
+          217,
+          218
+        ]
+      },
+      "schema": "synthetic-v1",
+      "actions": 67
+    },
+    "format": "little-endian float32",
+    "version": 1
+  },
+  "hybrid": {
+    "shape": [
+      218,
+      64,
+      64,
+      67
+    ],
+    "sha256": "caf1b528be566b82ebf86fd6d9a521ba97b6098a1bcf3eb3e683628402e0a924",
+    "seed": 17,
+    "steps": 32768,
+    "source": "synthetic",
+    "compatibility": {
+      "beams": 64,
+      "elements": 64,
+      "spacing": 0.5,
+      "dt_s": 0.02,
+      "features": [
+        "active",
+        "history",
+        "measurements",
+        "signal",
+        "position",
+        "velocity",
+        "trend"
+      ],
+      "history": 5,
+      "age_limit": 50,
+      "control": {
+        "initial_beam": null,
+        "probe_radius": 2,
+        "pilot_s": 0.0002,
+        "switch_s": 0.0005,
+        "outage_db": 0.0,
+        "outage_penalty": 1.0
+      },
+      "layout": {
+        "active": [
+          0,
+          1
+        ],
+        "history": [
+          1,
+          11
+        ],
+        "measurements": [
+          11,
+          203
+        ],
+        "signal": [
+          203,
+          213
+        ],
+        "position": [
+          213,
+          215
+        ],
+        "velocity": [
+          215,
+          217
+        ],
+        "trend": [
+          217,
+          218
+        ]
+      },
+      "schema": "synthetic-v1",
+      "actions": 67
+    },
+    "format": "little-endian float32",
+    "version": 1
+  }
+}

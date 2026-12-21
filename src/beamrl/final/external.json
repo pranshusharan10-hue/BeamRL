@@ -1,0 +1,50 @@
+{
+  "scenario1_seq_index_1-2422.npy": [
+    19504,
+    "bcac3599f82c68199660560a0901495d9e95994a"
+  ],
+  "scenario1_unit1_loc_1-2422.npy": [
+    38880,
+    "e4cfa52cf7f830781b66a3244d153f3601e26228"
+  ],
+  "scenario1_unit1_pwr_60ghz_1-2422.npy": [
+    1240192,
+    "ffccf69a433912b06423faef43b315a53834515a"
+  ],
+  "scenario1_unit2_loc_1-2422.npy": [
+    38880,
+    "acbf95894dbf8c1c3bf6d231766543a467188532"
+  ],
+  "scenario2_seq_index_1-2974.npy": [
+    23920,
+    "0e19ff55b6ab79f337b6edd7925cb3dec3b60204"
+  ],
+  "scenario2_unit1_loc_1-2974.npy": [
+    47712,
+    "576b7511c1168db9c5b7892b2a5f271b8f5fa7ea"
+  ],
+  "scenario2_unit1_pwr_60ghz_1-2974.npy": [
+    1522816,
+    "be6c62f5b3f89115307baa5489daa646af58b67b"
+  ],
+  "scenario2_unit2_loc_1-2974.npy": [
+    47712,
+    "65ed7146852a7ee2e63a5c1fce924b69cf0ba2c1"
+  ],
+  "scenario3_seq_index_1-1487.npy": [
+    12024,
+    "a5bb5c61947610ead6eb11db979fe57eda78ff91"
+  ],
+  "scenario3_unit1_loc_1-1487.npy": [
+    23920,
+    "24cb6776421e3bdf6467da5f8e6232dd9c6747bd"
+  ],
+  "scenario3_unit1_pwr_60ghz_1-1487.npy": [
+    761472,
+    "3e8ee047d72a83dcdfadbf2d9e88cab5929a6a84"
+  ],
+  "scenario3_unit2_loc_1-1487.npy": [
+    23920,
+    "a39b259f627a46c8a20910102b968366b78b6e66"
+  ]
+}
