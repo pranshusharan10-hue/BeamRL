@@ -1,0 +1,31 @@
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "beamrl"
+version = "0.1.0"
+description = "Controlled mmWave vehicular receive-beam experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1,<3",
+    "gymnasium>=1.1,<2",
+    "pydantic>=2.10,<3",
+    "matplotlib>=3.9,<4",
+]
+
+[project.scripts]
+beamrl = "beamrl.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

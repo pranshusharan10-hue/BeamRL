@@ -1,0 +1,6 @@
+[road]
+speed_kmh = 120
+start_m = [-130, 0]
+
+[radio]
+frequency_ghz = 60

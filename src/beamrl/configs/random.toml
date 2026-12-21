@@ -1,0 +1,17 @@
+[road]
+speed_kmh = 60
+start_jitter_m = 8
+speed_jitter_kmh = 15
+segments = [
+  { steps = 100, acceleration_mps2 = 2 },
+  { steps = 130, curvature_per_m = -0.006 },
+  { steps = 170, acceleration_mps2 = -1, curvature_per_m = 0.004 },
+]
+
+[radio]
+shadow_std_db = 5
+clusters = 5
+
+[blockage]
+probability = 0.008
+duration_steps = 18

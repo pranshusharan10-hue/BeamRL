@@ -1,0 +1,5 @@
+[road]
+speed_kmh = 60
+
+[radio]
+clusters = 3

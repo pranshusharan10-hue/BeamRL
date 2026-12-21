@@ -1,0 +1,9 @@
+[road]
+speed_kmh = 90
+start_m = [-100, 0]
+
+[blockage]
+events = [
+  { start = 90, steps = 28, loss_db = 38 },
+  { start = 235, steps = 40, loss_db = 40 },
+]

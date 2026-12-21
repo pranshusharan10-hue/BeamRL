@@ -1,0 +1,7 @@
+[road]
+speed_kmh = 30
+start_m = [-34, 0]
+
+[radio]
+clusters = 0
+shadow_std_db = 0
