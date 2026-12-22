@@ -12,6 +12,8 @@ from beamrl.baselines import reference
 from beamrl.config import load_scenario
 from beamrl.environments import BeamEnv
 from beamrl.evaluation import rollout, write_report
+from beamrl.paired.serving import NAMES as PAIRED_NAMES
+from beamrl.paired.serving import controller
 
 
 def log(event: str, **fields) -> None:
@@ -26,7 +28,9 @@ def main() -> int:
     for sub in (check, simulate):
         sub.add_argument("--scenario", default="medium", help="preset name or TOML path")
         sub.add_argument("--seed", type=int, default=42)
-    simulate.add_argument("--policy", choices=("periodic", "hold", "random"), default="periodic")
+    simulate.add_argument(
+        "--policy", choices=("periodic", "hold", "random", *PAIRED_NAMES), default="periodic"
+    )
     simulate.add_argument("--period", type=int, default=10)
     simulate.add_argument("--policy-seed", type=int, default=123)
     simulate.add_argument("--output", type=Path)
@@ -47,7 +51,10 @@ def main() -> int:
             )
             env.close()
         else:
-            policy = reference(args.policy, config.radio.beams, args.policy_seed, args.period)
+            if args.policy in PAIRED_NAMES:
+                policy = controller(args.policy, config)
+            else:
+                policy = reference(args.policy, config.radio.beams, args.policy_seed, args.period)
             rows = rollout(config, policy, args.seed)
             name = Path(args.scenario).stem
             directory = args.output or Path("artifacts") / f"{name}-{args.policy}-{args.seed}"

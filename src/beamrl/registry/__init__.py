@@ -8,6 +8,8 @@ import numpy as np
 
 from beamrl.final.candidate import Candidate
 from beamrl.final.routes import NAMES, ROUTES
+from beamrl.paired.serving import NAMES as PAIRED_NAMES
+from beamrl.paired.serving import controller
 from beamrl.research.hybrid import Hybrid
 from beamrl.rl.policies import Adaptive, Bandit, Classical, Learned, Public, Rules
 from beamrl.rl.settings import contract
@@ -15,6 +17,7 @@ from beamrl.rl.settings import contract
 ROOT = Path(__file__).parent
 ASSETS = Path("frontend/public/release")
 MODELS = ("candidate", "dqn", "ppo", "hybrid", "bandit")
+POLICY_NAMES = {**NAMES, **PAIRED_NAMES}
 SIZES = {"candidate": (12, 32, 32, 4), "bandit": (5, 9)}
 SIZES.update({k: (218, 64, 64, 67) for k in ("dqn", "ppo", "hybrid")})
 
@@ -75,6 +78,8 @@ class Network:
 
 
 def policy(name, c):
+    if name in PAIRED_NAMES:
+        return controller(name, c)
     p = Public.from_config(c)
     if name not in NAMES or name == "oracle":
         raise ValueError("unsupported policy")
@@ -102,7 +107,7 @@ def policy(name, c):
 
 
 def catalogue():
-    for key, name in NAMES.items():
+    for key, name in POLICY_NAMES.items():
         available = False
         if key != "oracle":
             try:

@@ -134,3 +134,35 @@ test("backend failure restores replay", async ({ page }) => {
   await page.getByText("Return to replay").click();
   await expect(page.getByLabel("Timeline")).toHaveValue("0");
 });
+
+test("paired policy playback and study results", async ({ page }) => {
+  await page.goto("/#lab");
+  await page
+    .getByRole("combobox", { name: "Policy", exact: true })
+    .selectOption("paired1");
+  await expect(page.locator(".strip").first()).toContainText("paired1");
+  await page.getByLabel("Compare with").selectOption("paired6");
+  await expect(page.locator(".alt")).toContainText("paired6");
+  await page.getByLabel("Timeline").fill("100");
+  await expect(page.locator("output")).toHaveText("2.00 s");
+  await page.getByRole("link", { name: "Benchmarks", exact: true }).click();
+  await expect(page.getByText("743.08", { exact: true })).toBeVisible();
+  await page.getByLabel("Paired evaluation").selectOption("confirmation");
+  await expect(page.getByText("733.82", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "DeepSense", exact: true }).click();
+  await expect(page.getByText("93.22%", { exact: true })).toBeVisible();
+});
+
+test("connected paired recovery", async ({ page }) => {
+  test.skip(!process.env.NEXT_PUBLIC_API_URL);
+  await page.goto("/#lab");
+  await page
+    .getByRole("combobox", { name: "Policy", exact: true })
+    .selectOption("paired_recovery");
+  const pending = page.waitForResponse("**/api/v1/simulate");
+  await page.getByText("Run simulation").click();
+  const response = await pending;
+  expect(response.ok()).toBeTruthy();
+  expect((await response.json()).policy).toBe("paired_recovery");
+  await expect(page.locator(".strip").first()).toContainText("New simulation");
+});

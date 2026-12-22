@@ -18,7 +18,8 @@ from starlette.exceptions import HTTPException as StarletteError
 
 from beamrl import registry
 from beamrl.environments import BeamEnv
-from beamrl.final.routes import NAMES, ROUTES
+from beamrl.final.routes import ROUTES
+from beamrl.paired import serving
 from beamrl.registry.trace import Trace, frame
 from beamrl.rl.settings import Route
 
@@ -237,23 +238,57 @@ def ablations() -> dict[str, JsonValue]:
 
 @app.get(PREFIX + "/traces")
 def traces() -> list[dict[str, JsonValue]]:
-    return index()["traces"]
+    original = index()["traces"]
+    if (registry.ASSETS.parent / "paired/index.json").is_file():
+        return original + paired_index()["traces"]
+    return original
+
+
+@app.get(PREFIX + "/paired/artifacts")
+def paired_index() -> dict[str, JsonValue]:
+    with artifact():
+        return json.loads((registry.ASSETS.parent / "paired/index.json").read_bytes())
+
+
+@app.get(PREFIX + "/paired/models")
+def paired_models() -> dict[str, JsonValue]:
+    with artifact("model_unavailable"):
+        return serving.metadata()
+
+
+@app.get(PREFIX + "/paired")
+def paired_report() -> dict[str, JsonValue]:
+    with artifact():
+        spec = paired_index()["report"]
+        return json.loads(
+            registry.checked(registry.ASSETS.parent / "paired", "report.json", spec["sha256"])
+        )
 
 
 @app.get(PREFIX + "/traces/{scenario}/{policy}")
 def replay(scenario: str, policy: str) -> Trace:
-    for entry in traces():
+    folder = registry.ASSETS
+    if policy in serving.NAMES:
+        folder = folder.parent / "paired"
+        entries = paired_index()["traces"]
+    else:
+        entries = index()["traces"]
+    for entry in entries:
         if (entry["scenario"], entry["policy"]) == (scenario, policy):
             with artifact():
                 return Trace.model_validate_json(
-                    registry.checked(registry.ASSETS, entry["file"], entry["sha256"])
+                    registry.checked(folder, entry["file"], entry["sha256"])
                 )
     raise HTTPException(404, "trace_not_registered")
 
 
 @contextmanager
 def admitted(req):
-    if req.scenario not in routes or req.policy not in NAMES or req.policy == "oracle":
+    if (
+        req.scenario not in routes
+        or req.policy not in registry.POLICY_NAMES
+        or req.policy == "oracle"
+    ):
         raise HTTPException(404, "unsupported_scenario_or_policy")
     if not slots.acquire(blocking=False):
         raise HTTPException(429, "capacity")

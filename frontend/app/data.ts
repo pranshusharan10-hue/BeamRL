@@ -1,9 +1,10 @@
 import { z } from "zod";
+import pairedData from "../public/paired/report.json";
 
 const num = z.number(),
   frac = num.min(0).max(1),
   beam = num.int().min(0).max(63);
-const id = z.string().regex(/^[a-z_-]+$/);
+const id = z.string().regex(/^[a-z0-9_-]+$/);
 export const trace = z.object({
   source: z.literal("synthetic"),
   mode: z.enum(["replay", "computed"]),
@@ -101,6 +102,63 @@ export const report = z.object({
 });
 export type Trace = z.infer<typeof trace>;
 export type Report = z.infer<typeof report>;
+const pairedMetrics = z.object({
+  mbps: num,
+  outage_pct: num,
+  scan_pct: num,
+  alignment_pct: num,
+  switch_pct: num,
+});
+const pairedSection = z.object({
+  episodes: num.int().positive(),
+  policies: z.record(id, pairedMetrics),
+  comparisons: z.record(
+    id,
+    z.object({
+      delta: pairedMetrics,
+      wins: num.int(),
+      count: num.int(),
+      ci95: z.object({ mbps: z.tuple([num, num]) }).optional(),
+    }),
+  ),
+});
+const pairedRecorded = z.object({
+  samples: num.int(),
+  tracks: num.int(),
+  policies: z.record(
+    id,
+    z.object({
+      retention: frac,
+      top1: frac,
+      scan: frac,
+      switched: frac,
+    }),
+  ),
+});
+export const pairedSchema = z.object({
+  schema: z.literal("beamrl.paired.v1"),
+  source: z.literal("synthetic"),
+  controllers: z.array(
+    z.object({ id, name: z.string(), model: z.string().nullable() }),
+  ),
+  synthetic: z.object({
+    history: pairedSection,
+    fresh: pairedSection,
+    confirmation: pairedSection,
+  }),
+  recorded: z.object({
+    source: z.literal("recorded-counterfactual"),
+    external: pairedRecorded,
+    followup: pairedRecorded,
+  }),
+});
+export const paired = pairedSchema.parse(pairedData);
+export function replayUrl(scenario: string, policy: string) {
+  const root = paired.controllers.some((p) => p.id === policy)
+    ? "paired"
+    : "release";
+  return "/" + root + "/" + scenario + "-" + policy + ".json";
+}
 export const pct = (v: number) => (v * 100).toFixed(2) + "%";
 export const fmt = (v: number) => v.toFixed(2);
 export const action = (a: number) =>

@@ -3,5 +3,8 @@
 !uv.lock
 !src/beamrl/**
 !frontend/public/release/**
+!frontend/public/paired/**
+!docs/paired/models/**
+!docs/paired/recovery.json
 **/__pycache__/
 **/*.pyc

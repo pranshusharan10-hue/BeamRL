@@ -6,7 +6,9 @@ import {
   api,
   fmt,
   match,
+  paired,
   read,
+  replayUrl,
   scenarios,
   series,
   trace,
@@ -222,9 +224,7 @@ export function Loader({
     async function get(p: string) {
       const body =
         seed === undefined ? undefined : { policy: p, scenario, seed };
-      const url = body
-        ? api + "/api/v1/simulate"
-        : "/release/" + scenario + "-" + p + ".json";
+      const url = body ? api + "/api/v1/simulate" : replayUrl(scenario, p);
       return match(
         trace.parse(await read(url, c.signal, body)),
         scenario,
@@ -284,7 +284,7 @@ export function Lab({ data }: { data: Report }) {
     choose({ ...selection, ...v, seed: undefined });
     count((n) => n + 1);
   };
-  const options = data.simulation.rows.map((p) => (
+  const options = [...data.simulation.rows, ...paired.controllers].map((p) => (
     <option key={p.id} value={p.id}>
       {p.name}
     </option>
@@ -398,6 +398,14 @@ export function Lab({ data }: { data: Report }) {
             Dashed white line marks the path to the station. Changing a selector
             restores replay.
           </p>
+          {paired.controllers
+            .filter((p) => p.id === policy || p.id === compare)
+            .filter((p) => p.model)
+            .map((p) => (
+              <p className="caption" key={p.id}>
+                {p.name} · validation-selected fit {p.model}
+              </p>
+            ))}
         </section>
       </div>
     </>

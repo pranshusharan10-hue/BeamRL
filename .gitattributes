@@ -1,3 +1,6 @@
 frontend/public/release/*.json text eol=lf
+frontend/public/paired/*.json text eol=lf
+docs/paired/**/*.json text eol=lf
+docs/paired/*.json text eol=lf
 *.bin binary
 *.sh text eol=lf

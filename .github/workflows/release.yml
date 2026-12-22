@@ -19,6 +19,8 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked python scripts/hygiene.py
       - run: uv run --locked python scripts/verify_release.py
+      - run: uv run --locked python -m beamrl.paired verify
+      - run: uv run --locked python -m beamrl.paired.public
       - run: uv run --locked pytest -q
   web:
     runs-on: ubuntu-latest

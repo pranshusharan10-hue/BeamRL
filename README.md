@@ -6,7 +6,7 @@ A car passes a roadside transmitter. Should its receiver keep the current beam, 
 
 ![BeamRL overview with an actual synthetic receiver trace](docs/overview.png)
 
-[Final experiments](docs/final.md) · [API and deployment](docs/release.md) · [Interview guide](docs/interview.md) · [Sources and licenses](docs/attribution.md) · [Machine-readable results](frontend/public/release/report.json)
+[Final experiments](docs/final.md) · [Paired-policy study](docs/paired/README.md) · [API and deployment](docs/release.md) · [Interview guide](docs/interview.md) · [Sources and licenses](docs/attribution.md) · [Machine-readable results](frontend/public/release/report.json)
 
 ## Try the lab
 
@@ -18,7 +18,7 @@ npm.cmd ci
 npm.cmd run dev -- --hostname 127.0.0.1
 ```
 
-Open [Simulation lab](http://127.0.0.1:3000/#lab), keep Urban crossing and compare Kalman with Candidate PPO. Pause at 2.00 s during the 38 dB obstruction. Watch the receiver's beam, scan time, switching delay and estimated data rate. The public demo includes 52 real simulator traces. The DeepSense tab uses aggregate recorded-power metrics.
+Open [Simulation lab](http://127.0.0.1:3000/#lab), keep Urban crossing and compare Kalman with Candidate PPO or Paired1 with recovery. Pause at 2.00 s during the 38 dB obstruction. Watch the receiver's beam, scan time, switching delay and estimated data rate. The public demo includes 80 simulator traces, including 28 for the paired-policy study. The DeepSense tab uses aggregate recorded-power metrics.
 
 For fresh simulations, start both services from the root with `docker compose up --build -d --wait`, or run the following in separate PowerShell terminals with uv and Node installed. Stop an existing frontend on port 3000 first.
 
@@ -33,6 +33,32 @@ For fresh simulations, start both services from the root with `docker compose up
 Use the same lab link and select **Run simulation**. The UI labels a newly computed episode separately from replay. [OpenAPI](http://127.0.0.1:8765/docs) covers `/api/v1`. [Operation and release checks](docs/release.md) include Unix commands, environment limits, Docker, frontend tests and the Vercel static export. Public deployment is owner-controlled.
 
 ![Comparison with a shared timeline, measured scan times and blockage windows in simulation](docs/lab.png)
+
+## Paired-policy follow-up
+
+The paired PPO controller uses the simulator to estimate returns for all legal first actions under matched channel conditions during training. A 28-feature actor makes causal choices at deployment. The one-step training objective optimizes immediate reward. Paired6 uses six-step returns, and an optional recovery rule reacts to past weak feedback.
+
+| Controller | Estimated Mbps | Outage | Scan time |
+|---|---:|---:|---:|
+| Kalman | 731.97 | 9.54% | 5.48% |
+| Validation-tuned classical rule | 739.15 | 11.05% | 0.73% |
+| Paired1 | 743.08 | 9.95% | 0.93% |
+| Paired6 | 744.48 | 9.91% | 1.03% |
+
+On 80 new simulated episodes, Paired1 gained 11.11 estimated Mbps against Kalman (reported paired 95% interval 8.15–13.49, 69/80 wins). Its outage increased by 0.42 percentage points. The Paired1 versus Paired6 interval includes zero. Validation selected Paired1 for the primary study. On 80 additional channel seeds, Paired1 with recovery achieved 733.82 Mbps and 9.12% outage versus Kalman's 726.21 Mbps and 10.13% outage.
+
+Separate replay-trained scheduling retained 93.22% of recorded power on scenarios 1–3 and 84.97% on 8–9, with a higher switching frequency than the five-row sweep-and-hold baseline. An exploratory ten-row sweep-plus-probe schedule retained more power. Both groups had appeared in previous studies. The simulator gains are conditional on the four tested geometries and shared training bank. Further independent evidence is needed for broader or hardware claims.
+
+Verify the fifteen supplied synthetic fit files and archived comparisons, then run a live simulated demonstration from the repository root.
+
+```powershell
+uv sync --locked
+uv run --locked python -m beamrl.paired verify
+uv run --locked python -m beamrl.paired demo
+uv run --locked python -m beamrl.paired.public
+```
+
+The registry, simulation and inference API, CLI and lab use validation-selected single fits (Paired1 seed 71, Paired6 seed 127). The benchmark tables average five fits. See the [paired study](docs/paired/README.md) for training, artifacts, protocol, measured replay, uncertainty and reproduction commands. Earlier results below retain their original evaluation protocol.
 
 ## What the experiments found
 

@@ -57,6 +57,7 @@ Check the UI and health endpoint before stopping the containers. Both bind to lo
 | GET | `/health` | Process version and step cap |
 | GET | `/scenarios`, `/policies` | Fixed route parameters and computed availability |
 | GET | `/models`, `/artifacts` | Synthetic compatibility, seeds, hashes and trace inventory |
+| GET | `/paired`, `/paired/artifacts`, `/paired/models` | Paired study results, additional trace manifest and validation-selected model metadata |
 | GET | `/provenance`, `/recorded` | Source revision, sample counts and counterfactual replay aggregates |
 | GET | `/benchmarks`, `/training`, `/ablations` | Synthetic trials and training diagnostics including historical controls |
 | GET | `/traces`, `/traces/crossing/kalman` | Registered synthetic replay paths and a trace example |
@@ -99,6 +100,9 @@ ruff check .
 ruff format --check .
 python -m pytest -q
 python scripts/verify_release.py
+python -m beamrl.paired verify
+python -m beamrl.paired demo
+python -m beamrl.paired.public
 python scripts/hygiene.py
 python scripts/verify_scenarios.py
 ```

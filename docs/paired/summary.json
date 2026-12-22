@@ -1,0 +1,2072 @@
+{
+  "history": {
+    "episodes": 8,
+    "policies": {
+      "kalman": {
+        "mean": {
+          "mbps": 718.5923869481327,
+          "outage_pct": 9.9375,
+          "scan_pct": 5.6118749999999995,
+          "switch_pct": 22.9375,
+          "alignment_pct": 81.5,
+          "reward": 7.0865488694813275,
+          "hold_pct": 72.75,
+          "select_pct": 14.875,
+          "probe_pct": 3.90625,
+          "sweep_pct": 8.46875
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 792.1943879619018,
+            "outage_pct": 8.5,
+            "scan_pct": 5.00625,
+            "switch_pct": 23.75,
+            "alignment_pct": 83.75,
+            "reward": 7.83694387961902,
+            "hold_pct": 73.0,
+            "select_pct": 15.375,
+            "probe_pct": 4.125,
+            "sweep_pct": 7.5
+          },
+          "ring": {
+            "mbps": 630.0447944917532,
+            "outage_pct": 14.499999999999998,
+            "scan_pct": 8.12,
+            "switch_pct": 30.0,
+            "alignment_pct": 66.375,
+            "reward": 6.155447944917532,
+            "hold_pct": 63.125,
+            "select_pct": 16.0,
+            "probe_pct": 8.875,
+            "sweep_pct": 12.0
+          },
+          "avenue-east": {
+            "mbps": 981.1244990067189,
+            "outage_pct": 0.0,
+            "scan_pct": 0.0,
+            "switch_pct": 15.0,
+            "alignment_pct": 90.5,
+            "reward": 9.811244990067191,
+            "hold_pct": 85.0,
+            "select_pct": 15.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 471.00586633215653,
+            "outage_pct": 16.75,
+            "scan_pct": 9.32125,
+            "switch_pct": 23.0,
+            "alignment_pct": 85.375,
+            "reward": 4.542558663321565,
+            "hold_pct": 69.875,
+            "select_pct": 13.125,
+            "probe_pct": 2.625,
+            "sweep_pct": 14.375
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 718.5923869481327,
+            "outage_pct": 9.9375,
+            "scan_pct": 5.6118749999999995,
+            "switch_pct": 22.9375,
+            "alignment_pct": 81.5,
+            "reward": 7.0865488694813275,
+            "hold_pct": 72.75,
+            "select_pct": 14.875,
+            "probe_pct": 3.90625,
+            "sweep_pct": 8.46875
+          }
+        }
+      },
+      "proposal": {
+        "mean": {
+          "mbps": 712.3956558538869,
+          "outage_pct": 12.1875,
+          "scan_pct": 0.0,
+          "switch_pct": 20.8125,
+          "alignment_pct": 77.03125,
+          "reward": 7.002081558538869,
+          "hold_pct": 0.0,
+          "select_pct": 100.0,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 781.1957156902273,
+            "outage_pct": 12.25,
+            "scan_pct": 0.0,
+            "switch_pct": 19.75,
+            "alignment_pct": 77.25,
+            "reward": 7.689457156902273,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 627.8363772907269,
+            "outage_pct": 19.375,
+            "scan_pct": 0.0,
+            "switch_pct": 25.125,
+            "alignment_pct": 59.75,
+            "reward": 6.08461377290727,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 977.0771538514788,
+            "outage_pct": 0.0,
+            "scan_pct": 0.0,
+            "switch_pct": 17.875,
+            "alignment_pct": 89.5,
+            "reward": 9.770771538514786,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 463.47337658311426,
+            "outage_pct": 17.125,
+            "scan_pct": 0.0,
+            "switch_pct": 20.5,
+            "alignment_pct": 81.625,
+            "reward": 4.463483765831143,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 712.3956558538869,
+            "outage_pct": 12.1875,
+            "scan_pct": 0.0,
+            "switch_pct": 20.8125,
+            "alignment_pct": 77.03125,
+            "reward": 7.002081558538869,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "candidate": {
+        "mean": {
+          "mbps": 712.3956558538869,
+          "outage_pct": 12.1875,
+          "scan_pct": 0.0,
+          "switch_pct": 20.8125,
+          "alignment_pct": 77.03125,
+          "reward": 7.002081558538869,
+          "hold_pct": 0.0,
+          "select_pct": 100.0,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 781.1957156902273,
+            "outage_pct": 12.25,
+            "scan_pct": 0.0,
+            "switch_pct": 19.75,
+            "alignment_pct": 77.25,
+            "reward": 7.689457156902273,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 627.8363772907269,
+            "outage_pct": 19.375,
+            "scan_pct": 0.0,
+            "switch_pct": 25.125,
+            "alignment_pct": 59.75,
+            "reward": 6.08461377290727,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 977.0771538514788,
+            "outage_pct": 0.0,
+            "scan_pct": 0.0,
+            "switch_pct": 17.875,
+            "alignment_pct": 89.5,
+            "reward": 9.770771538514786,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 463.47337658311426,
+            "outage_pct": 17.125,
+            "scan_pct": 0.0,
+            "switch_pct": 20.5,
+            "alignment_pct": 81.625,
+            "reward": 4.463483765831143,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "43": {
+            "mbps": 712.3956558538869,
+            "outage_pct": 12.1875,
+            "scan_pct": 0.0,
+            "switch_pct": 20.8125,
+            "alignment_pct": 77.03125,
+            "reward": 7.002081558538869,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "direct": {
+        "mean": {
+          "mbps": 721.5663351323988,
+          "outage_pct": 12.03125,
+          "scan_pct": 0.0,
+          "switch_pct": 15.3125,
+          "alignment_pct": 78.46875,
+          "reward": 7.095350851323986,
+          "hold_pct": 84.6875,
+          "select_pct": 15.3125,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 794.2389600895041,
+            "outage_pct": 12.0,
+            "scan_pct": 0.0,
+            "switch_pct": 15.5,
+            "alignment_pct": 79.375,
+            "reward": 7.82238960089504,
+            "hold_pct": 84.5,
+            "select_pct": 15.5,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 633.4797228019688,
+            "outage_pct": 19.25,
+            "scan_pct": 0.0,
+            "switch_pct": 15.0,
+            "alignment_pct": 59.62499999999999,
+            "reward": 6.142297228019687,
+            "hold_pct": 85.0,
+            "select_pct": 15.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 981.1244990067189,
+            "outage_pct": 0.0,
+            "scan_pct": 0.0,
+            "switch_pct": 15.0,
+            "alignment_pct": 90.5,
+            "reward": 9.811244990067191,
+            "hold_pct": 85.0,
+            "select_pct": 15.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 477.42215863140325,
+            "outage_pct": 16.875,
+            "scan_pct": 0.0,
+            "switch_pct": 15.75,
+            "alignment_pct": 84.375,
+            "reward": 4.6054715863140325,
+            "hold_pct": 84.25,
+            "select_pct": 15.75,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 721.5663351323988,
+            "outage_pct": 12.03125,
+            "scan_pct": 0.0,
+            "switch_pct": 15.3125,
+            "alignment_pct": 78.46875,
+            "reward": 7.095350851323986,
+            "hold_pct": 84.6875,
+            "select_pct": 15.3125,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "tuned": {
+        "mean": {
+          "mbps": 725.6494662041566,
+          "outage_pct": 11.15625,
+          "scan_pct": 0.7834374999999999,
+          "switch_pct": 16.28125,
+          "alignment_pct": 82.40625,
+          "reward": 7.1449321620415684,
+          "hold_pct": 75.5625,
+          "select_pct": 8.6875,
+          "probe_pct": 15.75,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 793.2792473631721,
+            "outage_pct": 11.25,
+            "scan_pct": 0.7012499999999999,
+            "switch_pct": 16.625,
+            "alignment_pct": 82.5,
+            "reward": 7.820292473631722,
+            "hold_pct": 75.625,
+            "select_pct": 10.25,
+            "probe_pct": 14.125,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 648.0904106102132,
+            "outage_pct": 16.875,
+            "scan_pct": 1.15,
+            "switch_pct": 17.625,
+            "alignment_pct": 66.125,
+            "reward": 6.312154106102132,
+            "hold_pct": 70.0,
+            "select_pct": 7.0,
+            "probe_pct": 23.0,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 981.1619602215164,
+            "outage_pct": 0.0,
+            "scan_pct": 0.7124999999999999,
+            "switch_pct": 15.0,
+            "alignment_pct": 93.875,
+            "reward": 9.811619602215165,
+            "hold_pct": 78.0,
+            "select_pct": 7.75,
+            "probe_pct": 14.25,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 480.0662466217253,
+            "outage_pct": 16.5,
+            "scan_pct": 0.5700000000000001,
+            "switch_pct": 15.875,
+            "alignment_pct": 87.125,
+            "reward": 4.635662466217253,
+            "hold_pct": 78.625,
+            "select_pct": 9.75,
+            "probe_pct": 11.625,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 725.6494662041566,
+            "outage_pct": 11.15625,
+            "scan_pct": 0.7834374999999999,
+            "switch_pct": 16.28125,
+            "alignment_pct": 82.40625,
+            "reward": 7.1449321620415684,
+            "hold_pct": 75.5625,
+            "select_pct": 8.6875,
+            "probe_pct": 15.75,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "sampled": {
+        "mean": {
+          "mbps": 724.7643418379406,
+          "outage_pct": 10.6625,
+          "scan_pct": 1.165625,
+          "switch_pct": 19.8625,
+          "alignment_pct": 81.34375,
+          "reward": 7.141018418379408,
+          "hold_pct": 72.86875,
+          "select_pct": 13.2375,
+          "probe_pct": 13.06875,
+          "sweep_pct": 0.825
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 796.1039927144958,
+            "outage_pct": 10.2,
+            "scan_pct": 0.877,
+            "switch_pct": 19.5,
+            "alignment_pct": 80.85,
+            "reward": 7.859039927144957,
+            "hold_pct": 75.275,
+            "select_pct": 14.525,
+            "probe_pct": 9.575,
+            "sweep_pct": 0.625
+          },
+          "ring": {
+            "mbps": 644.9922718463579,
+            "outage_pct": 15.8,
+            "scan_pct": 1.9315000000000002,
+            "switch_pct": 25.45,
+            "alignment_pct": 67.725,
+            "reward": 6.29192271846358,
+            "hold_pct": 61.925,
+            "select_pct": 12.65,
+            "probe_pct": 24.3,
+            "sweep_pct": 1.125
+          },
+          "avenue-east": {
+            "mbps": 981.1989013231172,
+            "outage_pct": 0.0,
+            "scan_pct": 0.015000000000000003,
+            "switch_pct": 15.05,
+            "alignment_pct": 90.55,
+            "reward": 9.811989013231171,
+            "hold_pct": 84.8,
+            "select_pct": 14.9,
+            "probe_pct": 0.3,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 476.7622014677918,
+            "outage_pct": 16.65,
+            "scan_pct": 1.839,
+            "switch_pct": 19.45,
+            "alignment_pct": 86.25,
+            "reward": 4.601122014677918,
+            "hold_pct": 69.475,
+            "select_pct": 10.875,
+            "probe_pct": 18.1,
+            "sweep_pct": 1.55
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 724.0339753659081,
+            "outage_pct": 10.6875,
+            "scan_pct": 0.7306249999999999,
+            "switch_pct": 20.1875,
+            "alignment_pct": 80.9375,
+            "reward": 7.13346475365908,
+            "hold_pct": 71.25,
+            "select_pct": 13.625,
+            "probe_pct": 15.125,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 720.6706029879216,
+            "outage_pct": 11.40625,
+            "scan_pct": 1.93375,
+            "switch_pct": 19.8125,
+            "alignment_pct": 79.71875,
+            "reward": 7.092643529879217,
+            "hold_pct": 78.78125,
+            "select_pct": 17.03125,
+            "probe_pct": 1.25,
+            "sweep_pct": 2.9375
+          },
+          "97": {
+            "mbps": 726.0582979977689,
+            "outage_pct": 11.0,
+            "scan_pct": 0.5593750000000001,
+            "switch_pct": 18.59375,
+            "alignment_pct": 80.9375,
+            "reward": 7.150582979977688,
+            "hold_pct": 76.25,
+            "select_pct": 13.625,
+            "probe_pct": 10.03125,
+            "sweep_pct": 0.09375
+          },
+          "109": {
+            "mbps": 726.4914565990787,
+            "outage_pct": 10.25,
+            "scan_pct": 0.8593750000000002,
+            "switch_pct": 18.875,
+            "alignment_pct": 81.8125,
+            "reward": 7.162414565990787,
+            "hold_pct": 71.34375,
+            "select_pct": 11.15625,
+            "probe_pct": 17.5,
+            "sweep_pct": 0.0
+          },
+          "127": {
+            "mbps": 726.567376239026,
+            "outage_pct": 9.96875,
+            "scan_pct": 1.7449999999999997,
+            "switch_pct": 21.84375,
+            "alignment_pct": 83.3125,
+            "reward": 7.165986262390259,
+            "hold_pct": 66.71875,
+            "select_pct": 10.75,
+            "probe_pct": 21.4375,
+            "sweep_pct": 1.09375
+          }
+        }
+      },
+      "paired1": {
+        "mean": {
+          "mbps": 728.717590669032,
+          "outage_pct": 10.5,
+          "scan_pct": 1.0498125000000003,
+          "switch_pct": 21.54375,
+          "alignment_pct": 83.2125,
+          "reward": 7.18217590669032,
+          "hold_pct": 69.03125,
+          "select_pct": 9.6375,
+          "probe_pct": 21.33125,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 795.6553550387011,
+            "outage_pct": 10.575,
+            "scan_pct": 1.0887500000000003,
+            "switch_pct": 21.475,
+            "alignment_pct": 81.425,
+            "reward": 7.8508035503870115,
+            "hold_pct": 68.475,
+            "select_pct": 9.75,
+            "probe_pct": 21.775,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 656.055756536762,
+            "outage_pct": 14.575,
+            "scan_pct": 1.85625,
+            "switch_pct": 29.05,
+            "alignment_pct": 73.375,
+            "reward": 6.41480756536762,
+            "hold_pct": 56.2,
+            "select_pct": 6.55,
+            "probe_pct": 37.25,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 984.8904584381669,
+            "outage_pct": 0.0,
+            "scan_pct": 0.11249999999999998,
+            "switch_pct": 15.0,
+            "alignment_pct": 91.825,
+            "reward": 9.848904584381671,
+            "hold_pct": 84.05,
+            "select_pct": 13.7,
+            "probe_pct": 2.25,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 478.26879266249733,
+            "outage_pct": 16.85,
+            "scan_pct": 1.14175,
+            "switch_pct": 20.65,
+            "alignment_pct": 86.225,
+            "reward": 4.6141879266249735,
+            "hold_pct": 67.4,
+            "select_pct": 8.55,
+            "probe_pct": 24.05,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 727.7774945200811,
+            "outage_pct": 10.65625,
+            "scan_pct": 1.058125,
+            "switch_pct": 21.96875,
+            "alignment_pct": 83.5,
+            "reward": 7.17121244520081,
+            "hold_pct": 68.59375,
+            "select_pct": 9.90625,
+            "probe_pct": 21.5,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 727.0853535145252,
+            "outage_pct": 11.03125,
+            "scan_pct": 1.0437500000000002,
+            "switch_pct": 21.8125,
+            "alignment_pct": 83.0625,
+            "reward": 7.160541035145252,
+            "hold_pct": 69.09375,
+            "select_pct": 9.65625,
+            "probe_pct": 21.25,
+            "sweep_pct": 0.0
+          },
+          "97": {
+            "mbps": 728.9616251624541,
+            "outage_pct": 10.4375,
+            "scan_pct": 0.941875,
+            "switch_pct": 21.375,
+            "alignment_pct": 82.5625,
+            "reward": 7.185241251624541,
+            "hold_pct": 70.46875,
+            "select_pct": 10.40625,
+            "probe_pct": 19.125,
+            "sweep_pct": 0.0
+          },
+          "109": {
+            "mbps": 729.9426107044205,
+            "outage_pct": 10.125,
+            "scan_pct": 1.1815625,
+            "switch_pct": 21.34375,
+            "alignment_pct": 83.875,
+            "reward": 7.198176107044205,
+            "hold_pct": 67.46875,
+            "select_pct": 8.59375,
+            "probe_pct": 23.9375,
+            "sweep_pct": 0.0
+          },
+          "127": {
+            "mbps": 729.8208694436786,
+            "outage_pct": 10.25,
+            "scan_pct": 1.02375,
+            "switch_pct": 21.21875,
+            "alignment_pct": 83.0625,
+            "reward": 7.195708694436787,
+            "hold_pct": 69.53125,
+            "select_pct": 9.625,
+            "probe_pct": 20.84375,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "paired6": {
+        "mean": {
+          "mbps": 729.5081523293818,
+          "outage_pct": 9.98125,
+          "scan_pct": 1.174625,
+          "switch_pct": 21.48125,
+          "alignment_pct": 83.925,
+          "reward": 7.19526902329382,
+          "hold_pct": 67.1125,
+          "select_pct": 9.05625,
+          "probe_pct": 23.83125,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "crossing": {
+            "mbps": 797.0848501956184,
+            "outage_pct": 9.6,
+            "scan_pct": 1.11625,
+            "switch_pct": 20.525,
+            "alignment_pct": 82.775,
+            "reward": 7.8748485019561825,
+            "hold_pct": 67.65,
+            "select_pct": 10.025,
+            "probe_pct": 22.325,
+            "sweep_pct": 0.0
+          },
+          "ring": {
+            "mbps": 656.9067187051298,
+            "outage_pct": 13.525,
+            "scan_pct": 2.0962500000000004,
+            "switch_pct": 29.475,
+            "alignment_pct": 73.75,
+            "reward": 6.433817187051298,
+            "hold_pct": 51.725,
+            "select_pct": 6.225,
+            "probe_pct": 42.05,
+            "sweep_pct": 0.0
+          },
+          "avenue-east": {
+            "mbps": 984.8379756195449,
+            "outage_pct": 0.0,
+            "scan_pct": 0.14875,
+            "switch_pct": 15.0,
+            "alignment_pct": 91.95,
+            "reward": 9.848379756195449,
+            "hold_pct": 83.8,
+            "select_pct": 13.225,
+            "probe_pct": 2.975,
+            "sweep_pct": 0.0
+          },
+          "interstate": {
+            "mbps": 479.20306479723394,
+            "outage_pct": 16.8,
+            "scan_pct": 1.33725,
+            "switch_pct": 20.925,
+            "alignment_pct": 87.225,
+            "reward": 4.624030647972339,
+            "hold_pct": 65.275,
+            "select_pct": 6.75,
+            "probe_pct": 27.975,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 728.2746659076159,
+            "outage_pct": 10.28125,
+            "scan_pct": 1.04375,
+            "switch_pct": 21.5625,
+            "alignment_pct": 82.625,
+            "reward": 7.17993415907616,
+            "hold_pct": 68.5625,
+            "select_pct": 10.28125,
+            "probe_pct": 21.15625,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 729.8843985382891,
+            "outage_pct": 10.09375,
+            "scan_pct": 1.1015624999999998,
+            "switch_pct": 21.5625,
+            "alignment_pct": 83.5,
+            "reward": 7.197906485382894,
+            "hold_pct": 67.21875,
+            "select_pct": 10.34375,
+            "probe_pct": 22.4375,
+            "sweep_pct": 0.0
+          },
+          "97": {
+            "mbps": 729.1667300620871,
+            "outage_pct": 10.0625,
+            "scan_pct": 1.2506249999999999,
+            "switch_pct": 21.40625,
+            "alignment_pct": 84.0,
+            "reward": 7.191042300620873,
+            "hold_pct": 66.625,
+            "select_pct": 8.0,
+            "probe_pct": 25.375,
+            "sweep_pct": 0.0
+          },
+          "109": {
+            "mbps": 729.708153759051,
+            "outage_pct": 9.625,
+            "scan_pct": 1.12,
+            "switch_pct": 21.125,
+            "alignment_pct": 84.21875,
+            "reward": 7.200831537590511,
+            "hold_pct": 68.53125,
+            "select_pct": 8.8125,
+            "probe_pct": 22.65625,
+            "sweep_pct": 0.0
+          },
+          "127": {
+            "mbps": 730.5068133798654,
+            "outage_pct": 9.84375,
+            "scan_pct": 1.3571874999999998,
+            "switch_pct": 21.75,
+            "alignment_pct": 85.28125,
+            "reward": 7.206630633798655,
+            "hold_pct": 64.625,
+            "select_pct": 7.84375,
+            "probe_pct": 27.53125,
+            "sweep_pct": 0.0
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "kalman": {
+        "delta": {
+          "mbps": 10.12520372089924,
+          "outage_pct": 0.5625000000000002,
+          "scan_pct": -4.562062500000001,
+          "switch_pct": -1.3937499999999996,
+          "alignment_pct": 1.7125,
+          "reward": 0.09562703720899193,
+          "hold_pct": -3.71875,
+          "select_pct": -5.2375,
+          "probe_pct": 17.425,
+          "sweep_pct": -8.46875
+        },
+        "wins": 8,
+        "count": 8
+      },
+      "proposal": {
+        "delta": {
+          "mbps": 16.32193481514505,
+          "outage_pct": -1.6875,
+          "scan_pct": 1.0498125000000003,
+          "switch_pct": 0.73125,
+          "alignment_pct": 6.18125,
+          "reward": 0.1800943481514509,
+          "hold_pct": 69.03125,
+          "select_pct": -90.3625,
+          "probe_pct": 21.33125,
+          "sweep_pct": 0.0
+        },
+        "wins": 8,
+        "count": 8
+      },
+      "candidate": {
+        "delta": {
+          "mbps": 16.32193481514505,
+          "outage_pct": -1.6875,
+          "scan_pct": 1.0498125000000003,
+          "switch_pct": 0.73125,
+          "alignment_pct": 6.18125,
+          "reward": 0.1800943481514509,
+          "hold_pct": 69.03125,
+          "select_pct": -90.3625,
+          "probe_pct": 21.33125,
+          "sweep_pct": 0.0
+        },
+        "wins": 8,
+        "count": 8
+      },
+      "direct": {
+        "delta": {
+          "mbps": 7.15125553663312,
+          "outage_pct": -1.53125,
+          "scan_pct": 1.0498125000000003,
+          "switch_pct": 6.23125,
+          "alignment_pct": 4.74375,
+          "reward": 0.08682505536633148,
+          "hold_pct": -15.65625,
+          "select_pct": -5.675,
+          "probe_pct": 21.33125,
+          "sweep_pct": 0.0
+        },
+        "wins": 6,
+        "count": 8
+      },
+      "tuned": {
+        "delta": {
+          "mbps": 3.068124464875102,
+          "outage_pct": -0.65625,
+          "scan_pct": 0.26637500000000003,
+          "switch_pct": 5.2625,
+          "alignment_pct": 0.80625,
+          "reward": 0.03724374464875093,
+          "hold_pct": -6.53125,
+          "select_pct": 0.95,
+          "probe_pct": 5.58125,
+          "sweep_pct": 0.0
+        },
+        "wins": 5,
+        "count": 8
+      },
+      "sampled": {
+        "delta": {
+          "mbps": 3.9532488310912357,
+          "outage_pct": -0.16249999999999987,
+          "scan_pct": -0.11581249999999996,
+          "switch_pct": 1.68125,
+          "alignment_pct": 1.86875,
+          "reward": 0.04115748831091237,
+          "hold_pct": -3.8375,
+          "select_pct": -3.6,
+          "probe_pct": 8.2625,
+          "sweep_pct": -0.825
+        },
+        "wins": 7,
+        "count": 8
+      },
+      "paired6": {
+        "delta": {
+          "mbps": -0.7905616603498984,
+          "outage_pct": 0.5187499999999999,
+          "scan_pct": -0.12481249999999999,
+          "switch_pct": 0.06249999999999991,
+          "alignment_pct": -0.7125,
+          "reward": -0.013093116603499034,
+          "hold_pct": 1.91875,
+          "select_pct": 0.58125,
+          "probe_pct": -2.5,
+          "sweep_pct": 0.0
+        },
+        "wins": 3,
+        "count": 8
+      }
+    }
+  },
+  "fresh": {
+    "episodes": 80,
+    "policies": {
+      "kalman": {
+        "mean": {
+          "mbps": 731.9673065040163,
+          "outage_pct": 9.5375,
+          "scan_pct": 5.48428125,
+          "switch_pct": 22.50625,
+          "alignment_pct": 81.640625,
+          "reward": 7.224298065040161,
+          "hold_pct": 74.171875,
+          "select_pct": 14.625,
+          "probe_pct": 2.853125,
+          "sweep_pct": 8.35
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1007.0330513250519,
+            "outage_pct": 0.075,
+            "scan_pct": 0.0037500000000000007,
+            "switch_pct": 15.4375,
+            "alignment_pct": 89.75,
+            "reward": 10.06958051325052,
+            "hold_pct": 84.5625,
+            "select_pct": 15.3625,
+            "probe_pct": 0.075,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 695.6676280233946,
+            "outage_pct": 10.6125,
+            "scan_pct": 5.893624999999999,
+            "switch_pct": 23.2125,
+            "alignment_pct": 70.95,
+            "reward": 6.8505512802339465,
+            "hold_pct": 72.1125,
+            "select_pct": 13.85,
+            "probe_pct": 5.2375,
+            "sweep_pct": 8.8
+          },
+          "follow-shield": {
+            "mbps": 738.4460353661443,
+            "outage_pct": 10.75,
+            "scan_pct": 5.932375,
+            "switch_pct": 26.3,
+            "alignment_pct": 81.8375,
+            "reward": 7.276960353661442,
+            "hold_pct": 70.65,
+            "select_pct": 16.3125,
+            "probe_pct": 4.0875,
+            "sweep_pct": 8.95
+          },
+          "follow-fast": {
+            "mbps": 486.72251130147407,
+            "outage_pct": 16.7125,
+            "scan_pct": 10.107375000000001,
+            "switch_pct": 25.075,
+            "alignment_pct": 84.025,
+            "reward": 4.70010011301474,
+            "hold_pct": 69.3625,
+            "select_pct": 12.975,
+            "probe_pct": 2.0125,
+            "sweep_pct": 15.65
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 731.9673065040163,
+            "outage_pct": 9.5375,
+            "scan_pct": 5.48428125,
+            "switch_pct": 22.50625,
+            "alignment_pct": 81.640625,
+            "reward": 7.224298065040161,
+            "hold_pct": 74.171875,
+            "select_pct": 14.625,
+            "probe_pct": 2.853125,
+            "sweep_pct": 8.35
+          }
+        }
+      },
+      "proposal": {
+        "mean": {
+          "mbps": 727.171925974413,
+          "outage_pct": 11.5125,
+          "scan_pct": 0.0,
+          "switch_pct": 20.709375,
+          "alignment_pct": 76.715625,
+          "reward": 7.156594259744132,
+          "hold_pct": 0.0,
+          "select_pct": 100.0,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1002.0315766238948,
+            "outage_pct": 0.075,
+            "scan_pct": 0.0,
+            "switch_pct": 19.1625,
+            "alignment_pct": 88.525,
+            "reward": 10.019565766238948,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 700.0691209270555,
+            "outage_pct": 12.5,
+            "scan_pct": 0.0,
+            "switch_pct": 25.8625,
+            "alignment_pct": 68.4375,
+            "reward": 6.875691209270556,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 725.3185470673719,
+            "outage_pct": 15.9,
+            "scan_pct": 0.0,
+            "switch_pct": 19.6375,
+            "alignment_pct": 73.7,
+            "reward": 7.094185470673722,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 481.26845927933044,
+            "outage_pct": 17.575,
+            "scan_pct": 0.0,
+            "switch_pct": 18.175,
+            "alignment_pct": 76.2,
+            "reward": 4.636934592793304,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 727.171925974413,
+            "outage_pct": 11.5125,
+            "scan_pct": 0.0,
+            "switch_pct": 20.709375,
+            "alignment_pct": 76.715625,
+            "reward": 7.156594259744132,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "candidate": {
+        "mean": {
+          "mbps": 727.171925974413,
+          "outage_pct": 11.5125,
+          "scan_pct": 0.0,
+          "switch_pct": 20.709375,
+          "alignment_pct": 76.715625,
+          "reward": 7.156594259744132,
+          "hold_pct": 0.040625,
+          "select_pct": 99.959375,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1002.0315766238948,
+            "outage_pct": 0.075,
+            "scan_pct": 0.0,
+            "switch_pct": 19.1625,
+            "alignment_pct": 88.525,
+            "reward": 10.019565766238948,
+            "hold_pct": 0.0,
+            "select_pct": 100.0,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 700.0691209270555,
+            "outage_pct": 12.5,
+            "scan_pct": 0.0,
+            "switch_pct": 25.8625,
+            "alignment_pct": 68.4375,
+            "reward": 6.875691209270556,
+            "hold_pct": 0.025,
+            "select_pct": 99.975,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 725.3185470673719,
+            "outage_pct": 15.9,
+            "scan_pct": 0.0,
+            "switch_pct": 19.6375,
+            "alignment_pct": 73.7,
+            "reward": 7.094185470673722,
+            "hold_pct": 0.0375,
+            "select_pct": 99.9625,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 481.26845927933044,
+            "outage_pct": 17.575,
+            "scan_pct": 0.0,
+            "switch_pct": 18.175,
+            "alignment_pct": 76.2,
+            "reward": 4.636934592793304,
+            "hold_pct": 0.1,
+            "select_pct": 99.9,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "43": {
+            "mbps": 727.171925974413,
+            "outage_pct": 11.5125,
+            "scan_pct": 0.0,
+            "switch_pct": 20.709375,
+            "alignment_pct": 76.715625,
+            "reward": 7.156594259744132,
+            "hold_pct": 0.040625,
+            "select_pct": 99.959375,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "direct": {
+        "mean": {
+          "mbps": 733.8568738290019,
+          "outage_pct": 11.4,
+          "scan_pct": 0.0,
+          "switch_pct": 15.31875,
+          "alignment_pct": 77.63125,
+          "reward": 7.224568738290015,
+          "hold_pct": 84.68125,
+          "select_pct": 15.31875,
+          "probe_pct": 0.0,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1007.0754097744357,
+            "outage_pct": 0.075,
+            "scan_pct": 0.0,
+            "switch_pct": 15.4375,
+            "alignment_pct": 89.75,
+            "reward": 10.070004097744357,
+            "hold_pct": 84.5625,
+            "select_pct": 15.4375,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 699.7481445555927,
+            "outage_pct": 12.3875,
+            "scan_pct": 0.0,
+            "switch_pct": 14.4375,
+            "alignment_pct": 67.1,
+            "reward": 6.873606445555929,
+            "hold_pct": 85.5625,
+            "select_pct": 14.4375,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 737.6657518885057,
+            "outage_pct": 15.775,
+            "scan_pct": 0.0,
+            "switch_pct": 15.6,
+            "alignment_pct": 75.7375,
+            "reward": 7.218907518885061,
+            "hold_pct": 84.4,
+            "select_pct": 15.6,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 490.9381890974719,
+            "outage_pct": 17.3625,
+            "scan_pct": 0.0,
+            "switch_pct": 15.8,
+            "alignment_pct": 77.9375,
+            "reward": 4.735756890974719,
+            "hold_pct": 84.2,
+            "select_pct": 15.8,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 733.8568738290019,
+            "outage_pct": 11.4,
+            "scan_pct": 0.0,
+            "switch_pct": 15.31875,
+            "alignment_pct": 77.63125,
+            "reward": 7.224568738290015,
+            "hold_pct": 84.68125,
+            "select_pct": 15.31875,
+            "probe_pct": 0.0,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "tuned": {
+        "mean": {
+          "mbps": 739.1451820542063,
+          "outage_pct": 11.053125,
+          "scan_pct": 0.7314062500000001,
+          "switch_pct": 16.23125,
+          "alignment_pct": 81.571875,
+          "reward": 7.280920570542065,
+          "hold_pct": 76.64375,
+          "select_pct": 8.640625,
+          "probe_pct": 14.715625,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1008.1351705281324,
+            "outage_pct": 0.0125,
+            "scan_pct": 0.761625,
+            "switch_pct": 15.4875,
+            "alignment_pct": 93.7375,
+            "reward": 10.081226705281328,
+            "hold_pct": 76.9,
+            "select_pct": 7.85,
+            "probe_pct": 15.25,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 711.6954125722557,
+            "outage_pct": 11.8125,
+            "scan_pct": 0.9648750000000004,
+            "switch_pct": 16.375,
+            "alignment_pct": 72.95,
+            "reward": 6.998829125722554,
+            "hold_pct": 72.65,
+            "select_pct": 8.05,
+            "probe_pct": 19.3,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 740.5761342295741,
+            "outage_pct": 15.35,
+            "scan_pct": 0.6527499999999999,
+            "switch_pct": 16.6625,
+            "alignment_pct": 78.8,
+            "reward": 7.252261342295741,
+            "hold_pct": 77.025,
+            "select_pct": 9.8125,
+            "probe_pct": 13.1625,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 496.1740108868644,
+            "outage_pct": 17.0375,
+            "scan_pct": 0.546375,
+            "switch_pct": 16.4,
+            "alignment_pct": 80.8,
+            "reward": 4.791365108868644,
+            "hold_pct": 80.0,
+            "select_pct": 8.85,
+            "probe_pct": 11.15,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "None": {
+            "mbps": 739.1451820542063,
+            "outage_pct": 11.053125,
+            "scan_pct": 0.7314062500000001,
+            "switch_pct": 16.23125,
+            "alignment_pct": 81.571875,
+            "reward": 7.280920570542065,
+            "hold_pct": 76.64375,
+            "select_pct": 8.640625,
+            "probe_pct": 14.715625,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "sampled": {
+        "mean": {
+          "mbps": 738.1808373366625,
+          "outage_pct": 10.3925,
+          "scan_pct": 1.1716000000000006,
+          "switch_pct": 19.14125,
+          "alignment_pct": 80.65875,
+          "reward": 7.277883373366637,
+          "hold_pct": 75.040625,
+          "select_pct": 13.015,
+          "probe_pct": 10.94125,
+          "sweep_pct": 1.003125
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1007.8796887361382,
+            "outage_pct": 0.06,
+            "scan_pct": 0.023174999999999994,
+            "switch_pct": 15.3575,
+            "alignment_pct": 90.0225,
+            "reward": 10.078196887361376,
+            "hold_pct": 84.495,
+            "select_pct": 15.03,
+            "probe_pct": 0.475,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 709.2924151438851,
+            "outage_pct": 11.265,
+            "scan_pct": 1.4094500000000003,
+            "switch_pct": 20.5625,
+            "alignment_pct": 72.09,
+            "reward": 6.9802741514388575,
+            "hold_pct": 69.9,
+            "select_pct": 11.9875,
+            "probe_pct": 17.2575,
+            "sweep_pct": 0.855
+          },
+          "follow-shield": {
+            "mbps": 741.6513894332787,
+            "outage_pct": 13.2825,
+            "scan_pct": 1.3383999999999998,
+            "switch_pct": 20.535,
+            "alignment_pct": 78.5625,
+            "reward": 7.283688894332783,
+            "hold_pct": 74.6825,
+            "select_pct": 14.57,
+            "probe_pct": 9.38,
+            "sweep_pct": 1.3675
+          },
+          "follow-fast": {
+            "mbps": 493.8998560333511,
+            "outage_pct": 16.9625,
+            "scan_pct": 1.9153750000000003,
+            "switch_pct": 20.11,
+            "alignment_pct": 81.96,
+            "reward": 4.769373560333511,
+            "hold_pct": 71.085,
+            "select_pct": 10.4725,
+            "probe_pct": 16.6525,
+            "sweep_pct": 1.79
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 737.5185787412704,
+            "outage_pct": 10.2625,
+            "scan_pct": 0.6575937499999999,
+            "switch_pct": 19.496875,
+            "alignment_pct": 80.49375,
+            "reward": 7.272560787412706,
+            "hold_pct": 73.225,
+            "select_pct": 13.05,
+            "probe_pct": 13.725,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 733.4359095875449,
+            "outage_pct": 10.525,
+            "scan_pct": 2.0209374999999996,
+            "switch_pct": 20.128125,
+            "alignment_pct": 79.359375,
+            "reward": 7.229109095875446,
+            "hold_pct": 78.61875,
+            "select_pct": 17.0375,
+            "probe_pct": 1.26875,
+            "sweep_pct": 3.075
+          },
+          "97": {
+            "mbps": 739.3914851557049,
+            "outage_pct": 10.7125,
+            "scan_pct": 0.43528125000000023,
+            "switch_pct": 17.678125,
+            "alignment_pct": 80.046875,
+            "reward": 7.286789851557043,
+            "hold_pct": 78.4625,
+            "select_pct": 13.515625,
+            "probe_pct": 7.959375,
+            "sweep_pct": 0.0625
+          },
+          "109": {
+            "mbps": 739.6125303660905,
+            "outage_pct": 10.46875,
+            "scan_pct": 0.6737187500000001,
+            "switch_pct": 17.228125,
+            "alignment_pct": 80.85625,
+            "reward": 7.291437803660908,
+            "hold_pct": 75.4125,
+            "select_pct": 10.75,
+            "probe_pct": 13.834375,
+            "sweep_pct": 0.003125
+          },
+          "127": {
+            "mbps": 740.9456828327059,
+            "outage_pct": 9.99375,
+            "scan_pct": 2.0704687500000007,
+            "switch_pct": 21.175,
+            "alignment_pct": 82.5375,
+            "reward": 7.309519328327056,
+            "hold_pct": 69.484375,
+            "select_pct": 10.721875,
+            "probe_pct": 17.91875,
+            "sweep_pct": 1.875
+          }
+        }
+      },
+      "paired1": {
+        "mean": {
+          "mbps": 743.0809515797816,
+          "outage_pct": 9.953125,
+          "scan_pct": 0.9316937500000004,
+          "switch_pct": 19.859375,
+          "alignment_pct": 82.931875,
+          "reward": 7.331278265797817,
+          "hold_pct": 71.083125,
+          "select_pct": 9.7175,
+          "probe_pct": 19.199375,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1011.08218001596,
+            "outage_pct": 0.0,
+            "scan_pct": 0.18305,
+            "switch_pct": 15.0925,
+            "alignment_pct": 91.285,
+            "reward": 10.110821800159592,
+            "hold_pct": 83.38,
+            "select_pct": 12.9525,
+            "probe_pct": 3.6675,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 721.8624988404778,
+            "outage_pct": 10.76,
+            "scan_pct": 1.2972,
+            "switch_pct": 20.9425,
+            "alignment_pct": 75.8975,
+            "reward": 7.11102498840478,
+            "hold_pct": 66.29,
+            "select_pct": 7.7,
+            "probe_pct": 26.01,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 745.31284377115,
+            "outage_pct": 11.98,
+            "scan_pct": 1.0838499999999998,
+            "switch_pct": 21.235,
+            "alignment_pct": 80.36,
+            "reward": 7.3333284377115,
+            "hold_pct": 67.665,
+            "select_pct": 10.33,
+            "probe_pct": 22.005,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 494.0662836915411,
+            "outage_pct": 17.0725,
+            "scan_pct": 1.162675,
+            "switch_pct": 22.1675,
+            "alignment_pct": 84.185,
+            "reward": 4.769937836915409,
+            "hold_pct": 66.9975,
+            "select_pct": 7.8875,
+            "probe_pct": 25.115,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 744.4583354691913,
+            "outage_pct": 9.990625,
+            "scan_pct": 0.9485312499999999,
+            "switch_pct": 19.721875,
+            "alignment_pct": 83.125,
+            "reward": 7.344677104691911,
+            "hold_pct": 70.85,
+            "select_pct": 9.609375,
+            "probe_pct": 19.540625,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 741.8484270492993,
+            "outage_pct": 10.03125,
+            "scan_pct": 0.9206249999999999,
+            "switch_pct": 19.9875,
+            "alignment_pct": 82.828125,
+            "reward": 7.3181717704929925,
+            "hold_pct": 71.015625,
+            "select_pct": 9.99375,
+            "probe_pct": 18.990625,
+            "sweep_pct": 0.0
+          },
+          "97": {
+            "mbps": 741.3697511762525,
+            "outage_pct": 9.971875,
+            "scan_pct": 0.84690625,
+            "switch_pct": 19.934375,
+            "alignment_pct": 82.303125,
+            "reward": 7.313978761762526,
+            "hold_pct": 72.0875,
+            "select_pct": 10.440625,
+            "probe_pct": 17.471875,
+            "sweep_pct": 0.0
+          },
+          "109": {
+            "mbps": 744.0659343553436,
+            "outage_pct": 9.778125,
+            "scan_pct": 1.0301875000000005,
+            "switch_pct": 19.8125,
+            "alignment_pct": 83.53125,
+            "reward": 7.342878093553435,
+            "hold_pct": 70.11875,
+            "select_pct": 8.709375,
+            "probe_pct": 21.171875,
+            "sweep_pct": 0.0
+          },
+          "127": {
+            "mbps": 743.6623098488242,
+            "outage_pct": 9.99375,
+            "scan_pct": 0.9122187500000003,
+            "switch_pct": 19.840625,
+            "alignment_pct": 82.871875,
+            "reward": 7.336685598488236,
+            "hold_pct": 71.34375,
+            "select_pct": 9.834375,
+            "probe_pct": 18.821875,
+            "sweep_pct": 0.0
+          }
+        }
+      },
+      "paired6": {
+        "mean": {
+          "mbps": 744.4772469225157,
+          "outage_pct": 9.906875,
+          "scan_pct": 1.0288187500000001,
+          "switch_pct": 19.9175,
+          "alignment_pct": 83.498125,
+          "reward": 7.3457037192251615,
+          "hold_pct": 69.814375,
+          "select_pct": 9.075,
+          "probe_pct": 21.110625,
+          "sweep_pct": 0.0
+        },
+        "routes": {
+          "follow-straight": {
+            "mbps": 1011.1798286012616,
+            "outage_pct": 0.0,
+            "scan_pct": 0.22937500000000002,
+            "switch_pct": 15.1425,
+            "alignment_pct": 91.85,
+            "reward": 10.111798286012622,
+            "hold_pct": 82.83,
+            "select_pct": 12.5675,
+            "probe_pct": 4.6025,
+            "sweep_pct": 0.0
+          },
+          "follow-turn": {
+            "mbps": 720.6265841129123,
+            "outage_pct": 10.66,
+            "scan_pct": 1.4934499999999995,
+            "switch_pct": 21.495,
+            "alignment_pct": 75.94,
+            "reward": 7.099665841129118,
+            "hold_pct": 62.7725,
+            "select_pct": 7.3275,
+            "probe_pct": 29.9,
+            "sweep_pct": 0.0
+          },
+          "follow-shield": {
+            "mbps": 746.5857769529238,
+            "outage_pct": 12.5175,
+            "scan_pct": 1.111025,
+            "switch_pct": 21.08,
+            "alignment_pct": 80.4575,
+            "reward": 7.340682769529239,
+            "hold_pct": 67.2725,
+            "select_pct": 10.2875,
+            "probe_pct": 22.44,
+            "sweep_pct": 0.0
+          },
+          "follow-fast": {
+            "mbps": 499.5167980229674,
+            "outage_pct": 16.45,
+            "scan_pct": 1.2814249999999998,
+            "switch_pct": 21.9525,
+            "alignment_pct": 85.745,
+            "reward": 4.830667980229676,
+            "hold_pct": 66.3825,
+            "select_pct": 6.1175,
+            "probe_pct": 27.5,
+            "sweep_pct": 0.0
+          }
+        },
+        "by_fit": {
+          "71": {
+            "mbps": 743.4845383346324,
+            "outage_pct": 9.94375,
+            "scan_pct": 0.9259999999999999,
+            "switch_pct": 20.059375,
+            "alignment_pct": 82.853125,
+            "reward": 7.335407883346323,
+            "hold_pct": 70.559375,
+            "select_pct": 10.43125,
+            "probe_pct": 19.009375,
+            "sweep_pct": 0.0
+          },
+          "83": {
+            "mbps": 744.0317241451065,
+            "outage_pct": 9.821875,
+            "scan_pct": 0.9501249999999999,
+            "switch_pct": 20.0125,
+            "alignment_pct": 83.096875,
+            "reward": 7.342098491451071,
+            "hold_pct": 70.190625,
+            "select_pct": 10.259375,
+            "probe_pct": 19.55,
+            "sweep_pct": 0.0
+          },
+          "97": {
+            "mbps": 744.291765438684,
+            "outage_pct": 9.96875,
+            "scan_pct": 1.1023750000000003,
+            "switch_pct": 19.81875,
+            "alignment_pct": 83.7375,
+            "reward": 7.3432301543868395,
+            "hold_pct": 69.475,
+            "select_pct": 7.9,
+            "probe_pct": 22.625,
+            "sweep_pct": 0.0
+          },
+          "109": {
+            "mbps": 745.3929221189246,
+            "outage_pct": 9.890625,
+            "scan_pct": 0.9796874999999998,
+            "switch_pct": 19.68125,
+            "alignment_pct": 83.521875,
+            "reward": 7.355022971189245,
+            "hold_pct": 70.76875,
+            "select_pct": 9.14375,
+            "probe_pct": 20.0875,
+            "sweep_pct": 0.0
+          },
+          "127": {
+            "mbps": 745.185284575234,
+            "outage_pct": 9.909375,
+            "scan_pct": 1.18590625,
+            "switch_pct": 20.015625,
+            "alignment_pct": 84.28125,
+            "reward": 7.352759095752343,
+            "hold_pct": 68.078125,
+            "select_pct": 7.640625,
+            "probe_pct": 24.28125,
+            "sweep_pct": 0.0
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "kalman": {
+        "delta": {
+          "mbps": 11.113645075765872,
+          "outage_pct": 0.415625,
+          "scan_pct": -4.552587500000005,
+          "switch_pct": -2.646875,
+          "alignment_pct": 1.29125,
+          "reward": 0.1069802007576585,
+          "hold_pct": -3.08875,
+          "select_pct": -4.9075,
+          "probe_pct": 16.34625,
+          "sweep_pct": -8.35
+        },
+        "wins": 69,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            8.153141549971028,
+            13.485283050758683
+          ],
+          "outage_pct": [
+            0.049984374999999866,
+            0.8206249999999999
+          ],
+          "scan_pct": [
+            -5.1923071875,
+            -3.9316107812500003
+          ],
+          "switch_pct": [
+            -3.067500000000001,
+            -2.2250000000000005
+          ],
+          "alignment_pct": [
+            0.5187343750000002,
+            2.0218906249999997
+          ],
+          "reward": [
+            0.07436729231741453,
+            0.1326516191040929
+          ],
+          "hold_pct": [
+            -3.838125,
+            -2.3724843750000004
+          ],
+          "select_pct": [
+            -5.520015625000001,
+            -4.353109375
+          ],
+          "probe_pct": [
+            14.857484375,
+            17.888140625000002
+          ],
+          "sweep_pct": [
+            -9.428125,
+            -7.3217968749999995
+          ]
+        }
+      },
+      "proposal": {
+        "delta": {
+          "mbps": 15.90902560536887,
+          "outage_pct": -1.559375,
+          "scan_pct": 0.9316937500000004,
+          "switch_pct": -0.85,
+          "alignment_pct": 6.21625,
+          "reward": 0.17468400605368864,
+          "hold_pct": 71.083125,
+          "select_pct": -90.2825,
+          "probe_pct": 19.199375,
+          "sweep_pct": 0.0
+        },
+        "wins": 77,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            13.004824268100384,
+            18.407791286169235
+          ],
+          "outage_pct": [
+            -2.074375,
+            -1.0475000000000003
+          ],
+          "scan_pct": [
+            0.8569667187500003,
+            1.0095878125000002
+          ],
+          "switch_pct": [
+            -1.6812656250000004,
+            -0.0037343750000003177
+          ],
+          "alignment_pct": [
+            5.42684375,
+            6.961265624999999
+          ],
+          "reward": [
+            0.1427975509652903,
+            0.2015613777078917
+          ],
+          "hold_pct": [
+            69.83684375,
+            72.2788125
+          ],
+          "select_pct": [
+            -90.895,
+            -89.713109375
+          ],
+          "probe_pct": [
+            17.642484375,
+            20.82003125
+          ],
+          "sweep_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "candidate": {
+        "delta": {
+          "mbps": 15.90902560536887,
+          "outage_pct": -1.559375,
+          "scan_pct": 0.9316937500000004,
+          "switch_pct": -0.85,
+          "alignment_pct": 6.21625,
+          "reward": 0.17468400605368864,
+          "hold_pct": 71.0425,
+          "select_pct": -90.241875,
+          "probe_pct": 19.199375,
+          "sweep_pct": 0.0
+        },
+        "wins": 77,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            13.004824268100384,
+            18.407791286169235
+          ],
+          "outage_pct": [
+            -2.074375,
+            -1.0475000000000003
+          ],
+          "scan_pct": [
+            0.8569667187500003,
+            1.0095878125000002
+          ],
+          "switch_pct": [
+            -1.6812656250000004,
+            -0.0037343750000003177
+          ],
+          "alignment_pct": [
+            5.42684375,
+            6.961265624999999
+          ],
+          "reward": [
+            0.1427975509652903,
+            0.2015613777078917
+          ],
+          "hold_pct": [
+            69.786234375,
+            72.24128125000001
+          ],
+          "select_pct": [
+            -90.85251562500002,
+            -89.67125000000001
+          ],
+          "probe_pct": [
+            17.642484375,
+            20.82003125
+          ],
+          "sweep_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "direct": {
+        "delta": {
+          "mbps": 9.224077750780534,
+          "outage_pct": -1.446875,
+          "scan_pct": 0.9316937500000004,
+          "switch_pct": 4.540625,
+          "alignment_pct": 5.300625,
+          "reward": 0.10670952750780507,
+          "hold_pct": -13.598125,
+          "select_pct": -5.60125,
+          "probe_pct": 19.199375,
+          "sweep_pct": 0.0
+        },
+        "wins": 65,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            6.173565511384699,
+            11.833553933667886
+          ],
+          "outage_pct": [
+            -1.9575,
+            -0.9312343750000003
+          ],
+          "scan_pct": [
+            0.8569667187500003,
+            1.0095878125000002
+          ],
+          "switch_pct": [
+            4.019375000000001,
+            5.07875
+          ],
+          "alignment_pct": [
+            4.469375,
+            6.048125000000001
+          ],
+          "reward": [
+            0.07295473292401315,
+            0.13515348085334708
+          ],
+          "hold_pct": [
+            -14.841875,
+            -12.403109375
+          ],
+          "select_pct": [
+            -6.225624999999999,
+            -5.021859375
+          ],
+          "probe_pct": [
+            17.642484375,
+            20.82003125
+          ],
+          "sweep_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tuned": {
+        "delta": {
+          "mbps": 3.9357695255754646,
+          "outage_pct": -1.1,
+          "scan_pct": 0.20028750000000006,
+          "switch_pct": 3.628125,
+          "alignment_pct": 1.36,
+          "reward": 0.05035769525575464,
+          "hold_pct": -5.560625,
+          "select_pct": 1.076875,
+          "probe_pct": 4.48375,
+          "sweep_pct": 0.0
+        },
+        "wins": 65,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            1.0626122879101172,
+            6.028520400058801
+          ],
+          "outage_pct": [
+            -1.5475312499999996,
+            -0.6312500000000002
+          ],
+          "scan_pct": [
+            0.12475859375000002,
+            0.2782703125
+          ],
+          "switch_pct": [
+            3.142484375,
+            4.123125
+          ],
+          "alignment_pct": [
+            0.6043750000000001,
+            2.0487656249999997
+          ],
+          "reward": [
+            0.018401425494939675,
+            0.07354524663417991
+          ],
+          "hold_pct": [
+            -6.753125000000001,
+            -4.414984375
+          ],
+          "select_pct": [
+            0.39123437500000013,
+            1.7318906250000001
+          ],
+          "probe_pct": [
+            2.9043593750000003,
+            6.101265625
+          ],
+          "sweep_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sampled": {
+        "delta": {
+          "mbps": 4.900114243118975,
+          "outage_pct": -0.439375,
+          "scan_pct": -0.2399062500000001,
+          "switch_pct": 0.718125,
+          "alignment_pct": 2.273125,
+          "reward": 0.05339489243118955,
+          "hold_pct": -3.9575,
+          "select_pct": -3.2975,
+          "probe_pct": 8.258125,
+          "sweep_pct": -1.003125
+        },
+        "wins": 65,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            1.9299467022665027,
+            7.953806342002215
+          ],
+          "outage_pct": [
+            -0.8531406250000001,
+            -0.050000000000000044
+          ],
+          "scan_pct": [
+            -0.9044735937499999,
+            0.3646384375
+          ],
+          "switch_pct": [
+            -0.6206406250000001,
+            2.03375
+          ],
+          "alignment_pct": [
+            1.2,
+            3.2200468749999995
+          ],
+          "reward": [
+            0.022052656914600274,
+            0.08577785043520902
+          ],
+          "hold_pct": [
+            -6.716953125,
+            -0.7650000000000001
+          ],
+          "select_pct": [
+            -5.320015624999999,
+            -1.691203125000001
+          ],
+          "probe_pct": [
+            3.701062499999999,
+            13.471890624999997
+          ],
+          "sweep_pct": [
+            -2.1937499999999996,
+            -0.013750000000000005
+          ]
+        }
+      },
+      "paired6": {
+        "delta": {
+          "mbps": -1.3962953427341438,
+          "outage_pct": 0.04624999999999999,
+          "scan_pct": -0.09712499999999995,
+          "switch_pct": -0.058124999999999975,
+          "alignment_pct": -0.56625,
+          "reward": -0.014425453427341415,
+          "hold_pct": 1.26875,
+          "select_pct": 0.6425,
+          "probe_pct": -1.91125,
+          "sweep_pct": 0.0
+        },
+        "wins": 33,
+        "count": 80,
+        "ci95": {
+          "mbps": [
+            -4.016264540018008,
+            0.3465140519118778
+          ],
+          "outage_pct": [
+            -0.18937500000000002,
+            0.37692187499999935
+          ],
+          "scan_pct": [
+            -0.21913953124999996,
+            0.02331234374999993
+          ],
+          "switch_pct": [
+            -0.290625,
+            0.18062500000000004
+          ],
+          "alignment_pct": [
+            -1.3149999999999997,
+            0.11064062499999971
+          ],
+          "reward": [
+            -0.043508023365429555,
+            0.003963593530515163
+          ],
+          "hold_pct": [
+            -0.008171875000000056,
+            2.5856406250000004
+          ],
+          "select_pct": [
+            -0.566875,
+            1.9031562499999999
+          ],
+          "probe_pct": [
+            -4.3868906249999995,
+            0.5375468749999994
+          ],
+          "sweep_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "reconciled_trials": 24,
+  "primary": "paired1"
+}

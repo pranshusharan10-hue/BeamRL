@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
-import { fmt, pct, repo, type Report } from "./data";
+import { fmt, paired, pct, repo, type Report } from "./data";
 
 type Props = { data: Report };
 function Export() {
@@ -137,7 +137,110 @@ export function Benchmarks({ data }: Props) {
             " Mbps."}{" "}
         Episode means in route order (Mbps) — {r.episodes.map(fmt).join(" · ")}.
       </p>
+      <PairedBenchmarks />
     </>
+  );
+}
+
+const pairedLabels: Record<string, string> = {
+  kalman: "Kalman",
+  proposal: "Always propose",
+  candidate: "Candidate PPO (seed 43)",
+  original: "Paired1 PPO",
+  recovery: "Paired1 with recovery",
+  ...Object.fromEntries(paired.controllers.map((p) => [p.id, p.name])),
+};
+function PairedBenchmarks() {
+  const [study, setStudy] = useState<keyof typeof paired.synthetic>("fresh");
+  const group = paired.synthetic[study];
+  const kalman = group.comparisons.kalman;
+  const interval = kalman.ci95?.mbps;
+  const name = study === "confirmation" ? "Paired1 with recovery" : "Paired1";
+  return (
+    <section>
+      <h2>Paired-policy study</h2>
+      <div className="toolbar">
+        <label>
+          Paired evaluation{" "}
+          <select
+            value={study}
+            onChange={(e) => setStudy(e.target.value as typeof study)}
+          >
+            <option value="fresh">80 fresh simulated episodes</option>
+            <option value="confirmation">80 recovery episodes</option>
+            <option value="history">8 historical episodes</option>
+          </select>
+        </label>
+        <a className="download" href="/paired/report.json" download>
+          <Download size={16} /> Export paired study
+        </a>
+      </div>
+      <p>
+        Saved synthetic results for {group.episodes} matched episodes. Learned
+        rows average five independent fits. Scans and switching use the original
+        simulator costs.
+      </p>
+      <div className="table">
+        <table>
+          <thead>
+            <tr>
+              {[
+                "Policy",
+                "Est. Mbps",
+                "Outage",
+                "Scan",
+                "Changed beam",
+                "Aligned",
+              ].map((k) => (
+                <th key={k}>{k}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(group.policies)
+              .sort((a, b) => b[1].mbps - a[1].mbps)
+              .map(([key, m]) => (
+                <tr key={key}>
+                  <td>{pairedLabels[key] ?? key}</td>
+                  <td>{fmt(m.mbps)}</td>
+                  {[
+                    m.outage_pct,
+                    m.scan_pct,
+                    m.switch_pct,
+                    m.alignment_pct,
+                  ].map((v, i) => (
+                    <td key={i}>{fmt(v)}%</td>
+                  ))}
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        {name} gained {fmt(kalman.delta.mbps)} Mbps versus Kalman, with{" "}
+        {kalman.wins}/{kalman.count} episode wins.
+        {interval && (
+          <>
+            {" "}
+            The reported paired 95% interval was [{interval.map(fmt).join(", ")}
+            ] Mbps.
+          </>
+        )}{" "}
+        Outage changed by {fmt(kalman.delta.outage_pct)} percentage points.
+      </p>
+      {study === "fresh" && (
+        <p>
+          Paired6 had a higher mean than Paired1. The paired difference interval
+          for Paired1 minus Paired6 includes zero. Validation selected Paired1
+          before final testing.
+        </p>
+      )}
+      <p className="caption">
+        Conditional on four simulated route geometries and the shared training
+        bank. Lab traces use one validation-selected fit on the historical
+        routes.
+      </p>
+    </section>
   );
 }
 
@@ -231,6 +334,53 @@ export function Measurements({ data }: Props) {
           : "Holding won both metrics on this previously examined pair, which shares a base-station site."}{" "}
         The full-sweep row measures every beam every time. Scan costs assume 0.2
         ms per pilot at a nominal 9.2 Hz.
+      </p>
+      <h2>Paired-study recorded scheduling</h2>
+      <p>
+        Follow-up on the previously examined scenarios. The learned scheduler
+        uses a fixed pilot-budget cap. Ten-row sweep plus local probing is an
+        exploratory comparator. Retention and best-beam accuracy refer to
+        recorded power, with assumed scan time.
+      </p>
+      <div className="table">
+        <table>
+          <thead>
+            <tr>
+              {[
+                "Controller",
+                "Power retention",
+                "Top-1",
+                "Scan",
+                "Changed beam",
+              ].map((k) => (
+                <th key={k}>{k}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(paired.recorded[group].policies).map(([key, m]) => (
+              <tr key={key}>
+                <td>
+                  {
+                    {
+                      anchor: "Five-row sweep + hold",
+                      learned: "Learned scheduling",
+                      ten_row: "Ten-row sweep + probe",
+                    }[key]
+                  }
+                </td>
+                {[m.retention, m.top1, m.scan, m.switched].map((v, i) => (
+                  <td key={i}>{pct(v)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="caption">
+        {paired.recorded[group].samples.toLocaleString("en-US")} rows ·{" "}
+        {paired.recorded[group].tracks} tracks. Saved replay aggregates, five
+        learned fits.
       </p>
       <h2>Dataset provenance</h2>
       <p>
